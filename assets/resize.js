@@ -131,13 +131,18 @@
     return '';
   }
 
+  function checkList(r, p) {
+    var html = '<ul class="checks">';
+    r.items.forEach(function (it) { html += '<li class="' + (it.status === 'ok' ? 'ok' : 'bad') + '">' + (it.status === 'ok' ? '✓ ' : '✗ ') + esc(checkLine(it, p)) + '</li>'; });
+    return html + '</ul>';
+  }
+
   function renderCheck() {
     var box = $('check'), p = current();
     if (!S.file || !S.img || !S.head || !window.ASUploadCheck || p.minKB >= p.maxKB) { box.classList.add('hidden'); return; }
     var r = window.ASUploadCheck.check({ head: S.head, bytes: S.file.size, w: S.img.naturalWidth, h: S.img.naturalHeight }, p);
-    var html = '<h2>' + esc(T('जाँच: क्या यह फ़ाइल पहले से नियम के अनुसार है?', 'Check: does this file already match the rule?')) + '</h2><ul class="checks">';
-    r.items.forEach(function (it) { html += '<li class="' + (it.status === 'ok' ? 'ok' : 'bad') + '">' + (it.status === 'ok' ? '✓ ' : '✗ ') + esc(checkLine(it, p)) + '</li>'; });
-    html += '</ul>';
+    var html = '<h2>' + esc(T('जाँच: क्या यह फ़ाइल पहले से नियम के अनुसार है?', 'Check: does this file already match the rule?')) + '</h2>';
+    html += checkList(r, p);
     html += r.allOk
       ? '<p class="small"><b>' + esc(T('ऊपर की हर जाँच सही है। यह फ़ाइल जैसी है वैसी अपलोड कर सकते हैं, या नीचे नई बना सकते हैं।', 'Every check above passes. You can upload this file as it is, or make a new one below.')) + '</b></p>'
       : '<p class="small"><b>' + esc(T('यह फ़ाइल अभी नियम के अनुसार नहीं है। नीचे फ्रेम सेट करके "फ़ाइल बनाएँ" दबाएँ।', 'This file does not match the rule yet. Set the frame below and press "Make the file".')) + '</b></p>';
@@ -321,13 +326,14 @@
     btn.disabled = true; btn.textContent = T('बन रहा है…', 'Working…');
     try {
       var r = await fit(p);
-      showResult(p, r);
+      await showResult(p, r);
     } finally {
       btn.disabled = false; btn.textContent = T('फ़ाइल बनाएँ', 'Make the file');
     }
   }
 
-  function showResult(p, r) {
+  // The made file is read back and run through the same check as an uploaded one, so every line shown is measured, not assumed.
+  async function showResult(p, r) {
     var box = $('result');
     box.classList.remove('hidden');
     if (!r) {
@@ -338,14 +344,13 @@
     S.url = URL.createObjectURL(r.blob);
     var kb = r.blob.size / 1024;
     var name = (p.id || 'file') + '-' + r.w + 'x' + r.h + '-' + Math.round(kb) + 'kb.jpg';
+    var head = new Uint8Array(await r.blob.slice(0, 64).arrayBuffer());
+    var c = window.ASUploadCheck.check({ head: head, bytes: r.blob.size, w: r.w, h: r.h }, p);
     var html = '<h2>' + esc(T('आपकी फ़ाइल तैयार है', 'Your file is ready')) + '</h2>';
     html += '<img alt="" src="' + S.url + '">';
-    html += '<ul class="checks">';
-    html += '<li class="ok">✓ JPEG (.jpg)</li>';
-    html += '<li class="ok">✓ ' + r.w + '×' + r.h + ' px</li>';
-    html += '<li class="ok">✓ ' + kb.toFixed(1) + ' KB (' + r.blob.size.toLocaleString('en-IN') + ' bytes) · ' + esc(T('सीमा', 'range')) + ' ' + p.minKB + '-' + p.maxKB + ' KB</li>';
-    if (p.dpi) html += '<li class="ok">✓ ' + p.dpi + ' DPI</li>';
-    html += '</ul>';
+    html += '<p class="small">' + esc(T('नई फ़ाइल को हमने उसी जाँच से दोबारा परखा (' + r.blob.size.toLocaleString('en-IN') + ' bytes):', 'We ran the same check on the new file (' + r.blob.size.toLocaleString('en-IN') + ' bytes):')) + '</p>';
+    html += checkList(c, p);
+    if (!c.allOk) html += '<p class="bad">' + esc(T('ऊपर की एक जाँच सही नहीं है। अपलोड से पहले दूसरी फोटो, दूसरा फ्रेम या दूसरा साइज़ आज़माएँ।', 'One check above does not pass. Try another photo, frame or size before you upload.')) + '</p>';
     if (r.changed === 'pad') html += '<p class="note">' + esc(T('इतने पिक्सेल पर सबसे अच्छी क्वालिटी में भी फ़ाइल न्यूनतम KB से छोटी थी। पिक्सेल वही रखे गए हैं और फ़ाइल के अंदर एक खाली टिप्पणी-भाग जोड़ा गया है ताकि फ़ाइल न्यूनतम KB तक पहुँचे। तस्वीर पर इसका कोई असर नहीं होता।', 'At these pixels the file was under the minimum KB even at top quality. The pixels are kept exactly, and a blank comment block was added inside the file so it reaches the minimum KB. It does not change the picture.')) + '</p>';
     if (r.changed === 'down') html += '<p class="note">' + esc(T('फ़ाइल अधिकतम KB में लाने के लिए पिक्सेल घटाए गए (' + r.w + '×' + r.h + ')।', 'The pixels were reduced (' + r.w + '×' + r.h + ') to get under the maximum KB.')) + '</p>';
     html += '<div class="btns"><a class="btn" download="' + name + '" href="' + S.url + '">' + esc(T('डाउनलोड करें', 'Download')) + '</a></div>';
