@@ -64,10 +64,12 @@
   // ---------- source image ----------
   function loadFile(file) {
     if (!file) return;
-    S.file = file;
+    S.file = file; S.img = null; S.head = null;
+    $('check').classList.add('hidden');
+    file.slice(0, 64).arrayBuffer().then(function (ab) { if (S.file === file) { S.head = new Uint8Array(ab); renderCheck(); } });
     var url = URL.createObjectURL(file);
     var img = new Image();
-    img.onload = function () { S.img = img; S.rot = 0; buildSource(); URL.revokeObjectURL(url); };
+    img.onload = function () { S.img = img; S.rot = 0; buildSource(); URL.revokeObjectURL(url); renderCheck(); };
     img.onerror = function () { alert(T('यह फ़ाइल खुल नहीं रही। JPG या PNG फोटो चुनें।', 'This file could not be opened. Choose a JPG or PNG photo.')); };
     img.src = url;
   }
@@ -88,6 +90,60 @@
     $('editor').classList.remove('hidden');
     $('result').classList.add('hidden');
     draw();
+  }
+
+  // ---------- step 1: does the chosen file already match the rule? ----------
+  function kbText(bytes) { return (bytes / 1024).toFixed(1); }
+
+  function checkLine(it, p) {
+    var most = p.custom;
+    if (it.id === 'format') {
+      if (it.status === 'ok') return T('फ़ाइल JPG (.jpg) है।', 'The file is a JPG (.jpg).');
+      var what = it.kind === 'png' ? T('यह PNG फ़ाइल है।', 'This is a PNG file.')
+        : it.kind === 'heic' ? T('यह HEIC (iPhone) फोटो है।', 'This is a HEIC (iPhone) photo.')
+        : T('यह JPG फ़ाइल नहीं है।', 'This is not a JPG file.');
+      return what + ' ' + (most ? T('ज़्यादातर फॉर्म JPG माँगते हैं;', 'Most forms ask for JPG;') : T('फॉर्म JPG माँगता है;', 'The form asks for JPG;')) +
+        ' ' + T('"फ़ाइल बनाएँ" दबाने पर JPG बनेगी।', '"Make the file" makes a JPG.');
+    }
+    if (it.id === 'size') {
+      var x = kbText(it.bytes);
+      if (it.status === 'ok') return T('साइज़ ' + x + ' KB है, सीमा ' + p.minKB + '-' + p.maxKB + ' KB के अंदर।', 'Size is ' + x + ' KB, inside the ' + p.minKB + '-' + p.maxKB + ' KB range.');
+      if (it.status === 'edge') return T('साइज़ ' + x + ' KB है, ठीक सीमा (' + p.minKB + '-' + p.maxKB + ' KB) के किनारे पर। कुछ पोर्टल 1 KB = 1000 bytes गिनते हैं, कुछ 1024, इसलिए यह अटक सकती है। सुरक्षित रहने के लिए नई फ़ाइल बनाएँ।',
+        'Size is ' + x + ' KB, right at the edge of the ' + p.minKB + '-' + p.maxKB + ' KB range. Some portals count 1 KB as 1000 bytes, others as 1024, so it may be refused. Make a new file to be safe.');
+      if (it.over) return T('साइज़ ' + x + ' KB है, अधिकतम ' + p.maxKB + ' KB से ज़्यादा।', 'Size is ' + x + ' KB, above the maximum of ' + p.maxKB + ' KB.');
+      return T('साइज़ ' + x + ' KB है, न्यूनतम ' + p.minKB + ' KB से कम।', 'Size is ' + x + ' KB, below the minimum of ' + p.minKB + ' KB.');
+    }
+    if (it.id === 'pixels') {
+      var got = it.w + '×' + it.h;
+      if (it.approx) {
+        var r = (p.w / p.h).toFixed(1);
+        return it.status === 'ok' ? T('आकार (' + got + ' px) नियम के अनुपात से मेल खाता है।', 'The shape (' + got + ' px) matches the rule\'s proportions.')
+          : T('आकार ' + got + ' px है, नियम का अनुपात लगभग ' + r + ':1 है।', 'The shape is ' + got + ' px; the rule\'s proportion is about ' + r + ':1.');
+      }
+      return it.status === 'ok' ? T('पिक्सेल ' + got + ' हैं, जैसा नियम माँगता है।', 'Pixels are ' + got + ', as the rule asks.')
+        : T('पिक्सेल ' + got + ' हैं, नियम ' + p.w + '×' + p.h + ' px माँगता है।', 'Pixels are ' + got + '; the rule asks for ' + p.w + '×' + p.h + ' px.');
+    }
+    if (it.id === 'dpi') {
+      if (it.status === 'ok') return T('DPI ' + it.dpi + ' है।', 'DPI is ' + it.dpi + '.');
+      if (it.status === 'bad') return T('DPI ' + it.dpi + ' है, नियम ' + p.dpi + ' DPI माँगता है।', 'DPI is ' + it.dpi + '; the rule asks for ' + p.dpi + ' DPI.');
+      return T('फ़ाइल में DPI ऐसी जगह नहीं लिखा जिसे हम पढ़ सकें। "फ़ाइल बनाएँ" से बनी फ़ाइल में ' + p.dpi + ' DPI लिखा जाता है।', 'The file does not store its DPI in a way we can read. A file from "Make the file" has ' + p.dpi + ' DPI written in it.');
+    }
+    return '';
+  }
+
+  function renderCheck() {
+    var box = $('check'), p = current();
+    if (!S.file || !S.img || !S.head || !window.ASUploadCheck || p.minKB >= p.maxKB) { box.classList.add('hidden'); return; }
+    var r = window.ASUploadCheck.check({ head: S.head, bytes: S.file.size, w: S.img.naturalWidth, h: S.img.naturalHeight }, p);
+    var html = '<h2>' + esc(T('जाँच: क्या यह फ़ाइल पहले से नियम के अनुसार है?', 'Check: does this file already match the rule?')) + '</h2><ul class="checks">';
+    r.items.forEach(function (it) { html += '<li class="' + (it.status === 'ok' ? 'ok' : 'bad') + '">' + (it.status === 'ok' ? '✓ ' : '✗ ') + esc(checkLine(it, p)) + '</li>'; });
+    html += '</ul>';
+    html += r.allOk
+      ? '<p class="small"><b>' + esc(T('ऊपर की हर जाँच सही है। यह फ़ाइल जैसी है वैसी अपलोड कर सकते हैं, या नीचे नई बना सकते हैं।', 'Every check above passes. You can upload this file as it is, or make a new one below.')) + '</b></p>'
+      : '<p class="small"><b>' + esc(T('यह फ़ाइल अभी नियम के अनुसार नहीं है। नीचे फ्रेम सेट करके "फ़ाइल बनाएँ" दबाएँ।', 'This file does not match the rule yet. Set the frame below and press "Make the file".')) + '</b></p>';
+    html += '<p class="small muted">' + esc(T('तस्वीर के अंदर की बातें (बैकग्राउंड, स्याही, कैपिटल अक्षर, चेहरा) हम नहीं जाँच सकते। उन्हें अपनी अधिसूचना से खुद मिलाएँ।', 'We can\'t check what is inside the picture (background, ink, capital letters, your face). Match those against your notice yourself.')) + '</p>';
+    box.innerHTML = html;
+    box.classList.remove('hidden');
   }
 
   function aspect() { var p = current(); return p.w && p.h ? p.w / p.h : null; }
@@ -165,7 +221,9 @@
     var d = g.getImageData(0, 0, w, h), a = d.data, n = w * h, hist = new Uint32Array(256), i;
     for (i = 0; i < n; i++) hist[(a[i * 4] * 299 + a[i * 4 + 1] * 587 + a[i * 4 + 2] * 114) / 1000 | 0]++;
     function pct(p) { var t = n * p, s = 0; for (var v = 0; v < 256; v++) { s += hist[v]; if (s >= t) return v; } return 255; }
-    var black = pct(0.01), white = Math.max(black + 30, pct(0.5) - 10);
+    // Ink level = the darkest 1%, but never closer than 60 levels to the paper: when ink is under 1% of the frame
+    // (a small signature in a big frame) the darkest 1% IS paper, and the paper would turn black (found Nov 29).
+    var paper = pct(0.5), black = Math.min(pct(0.01), Math.max(0, paper - 60)), white = Math.max(black + 30, paper - 10);
     for (i = 0; i < n; i++) {
       var y = (a[i * 4] * 299 + a[i * 4 + 1] * 587 + a[i * 4 + 2] * 114) / 1000;
       var v = Math.max(0, Math.min(1, (y - black) / (white - black)));
@@ -299,13 +357,15 @@
   // ---------- wiring ----------
   document.addEventListener('DOMContentLoaded', function () {
     fillPresets(); showInfo();
-    document.addEventListener('as-lang', function () { fillPresets(); showInfo(); });
+    document.addEventListener('as-lang', function () { fillPresets(); showInfo(); renderCheck(); });
     $('preset').addEventListener('change', function () {
       S.preset = PRESETS.filter(function (p) { return p.id === $('preset').value; })[0];
       showInfo(); S.box = null; S.zoom = 100; $('zoom').value = 100; resetBox(); draw();
       $('result').classList.add('hidden');
+      renderCheck();
     });
     ['cw', 'ch'].forEach(function (id) { $(id).addEventListener('change', function () { S.box = null; resetBox(); draw(); }); });
+    ['cw', 'ch', 'cmin', 'cmax', 'cdpi'].forEach(function (id) { $(id).addEventListener('change', renderCheck); });
     $('file').addEventListener('change', function (e) { loadFile(e.target.files[0]); });
     $('rotate').addEventListener('click', function () { if (!S.img) return; S.rot = (S.rot + 90) % 360; S.box = null; buildSource(); });
     $('zoom').addEventListener('input', function () { S.zoom = +$('zoom').value; resetBox(); draw(); });
