@@ -1,4 +1,4 @@
-// Upload presets. Every number comes from the official notice named in `sources` (re-checked 19 Nov 2026; first checked 12 Nov 2026).
+// Upload presets. Every number comes from the official notice named in `sources` (re-checked 19 Nov 2026; first checked 12 Nov 2026; DSSSB added 30 Nov 2026).
 // Add a preset only after reading its official PDF; never from a blog.
 (function () {
   var IBPS_SBI = [
@@ -23,6 +23,13 @@
   var G_IBPS = { hi: 'IBPS PO/क्लर्क 2026 · SBI PO 2026-27 · SBI क्लर्क 2026', en: 'IBPS PO/Clerk 2026 · SBI PO 2026-27 · SBI Clerk 2026' };
   var G_SSC = { hi: 'SSC CGL/CHSL 2026 · GD 2026 · MTS 2025', en: 'SSC CGL/CHSL 2026 · GD 2026 · MTS 2025' };
   var G_UPSC = { hi: 'UPSC (2026 और ESE 2027 की अधिसूचनाएँ)', en: 'UPSC (2026 and ESE 2027 notices)' };
+  var G_DSSSB = { hi: 'DSSSB (OARS पंजीकरण) · विज्ञापन 06/2026', en: 'DSSSB (OARS registration) · Advt. 06/2026' };
+  var DSSSB = [{ t: 'DSSSB Advt. No. 06/2026, No. F.1(449)/P&P/DSSSB/2026/Advt./5183 (06.11.2026), Annexure II, items 3 and 13, p. 26', url: 'https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/final_advt_06_2026_j_e_electrical_mts.pdf' }];
+  var DSSSB_NOTE = {
+    hi: 'OARS पर नया पंजीकरण करते समय पहचान पत्र की स्कैन की हुई JPG। कार्ड की सारी जानकारी और फोटो साफ़ दिखें; धुंधली फ़ाइल न डालें। आधार नंबर देने पर पहचान पत्र अपलोड नहीं करना पड़ता (बिंदु 3)। DSSSB के फोटो और हस्ताक्षर के साइज़ इस विज्ञापन में नहीं लिखे; वे OARS पोर्टल पर ही देखें।',
+    en: 'The scanned JPG of your photo ID for a new registration on OARS. All details and the photo on the card must be clear; do not upload a blurred file. If you give your Aadhaar number, no ID scan is needed (item 3). DSSSB\'s photo and signature sizes are not in this advertisement; check them on the OARS portal itself.'
+  };
+  var DSSSB_DATE = { hi: '30 नवंबर 2026', en: '30 Nov 2026' };
   var G_OWN = { hi: 'अपना साइज़', en: 'Your own size' };
   var SSC_PHOTO = {
     hi: 'SSC में फोटो अपलोड नहीं होती: फॉर्म भरते समय वेबकैम या mySSC ऐप से लाइव फोटो ली जाती है (CGL 2026, पैरा 9.4-9.5)। अच्छी रोशनी, सादा बैकग्राउंड; पैरा 9.5(v): टोपी, मास्क या चश्मा नहीं।',
@@ -55,6 +62,12 @@
     { id: 'upsc-sign', group: G_UPSC, label: { hi: 'हस्ताक्षर: .jpg, 20-100 KB', en: 'Signature: .jpg, 20-100 KB' },
       minKB: 20, maxKB: 100, clean: true, sources: UPSC_SIGN,
       notes: { hi: 'CSE 2026 नोटिस: सफ़ेद कागज़ पर काली स्याही से तीन बार, एक के नीचे एक हस्ताक्षर। ESE 2027 नोटिस में 20-300 KB है; यहाँ बनी 20-100 KB फ़ाइल उसमें भी आती है।', en: 'CSE 2026 notice: sign three times, one below the other, in black ink on white paper. The ESE 2027 notice allows 20-300 KB; a file made here at 20-100 KB also fits.' } },
+    { id: 'dsssb-id-pan', group: G_DSSSB, label: { hi: 'पहचान पत्र (PAN/ड्राइविंग लाइसेंस): 15-60 KB, कम से कम 300×200 px', en: 'ID proof (PAN/Driving Licence): 15-60 KB, at least 300×200 px' },
+      minW: 300, minH: 200, minKB: 15, maxKB: 60, clean: false, sources: DSSSB, checked: DSSSB_DATE, notes: DSSSB_NOTE },
+    { id: 'dsssb-id-voter', group: G_DSSSB, label: { hi: 'पहचान पत्र (वोटर कार्ड): 15-60 KB, कम से कम 200×300 px', en: 'ID proof (Voter card): 15-60 KB, at least 200×300 px' },
+      minW: 200, minH: 300, minKB: 15, maxKB: 60, clean: false, sources: DSSSB, checked: DSSSB_DATE, notes: DSSSB_NOTE },
+    { id: 'dsssb-id-passport', group: G_DSSSB, label: { hi: 'पहचान पत्र (पासपोर्ट): 15-60 KB, कम से कम 450×350 px', en: 'ID proof (Passport): 15-60 KB, at least 450×350 px' },
+      minW: 450, minH: 350, minKB: 15, maxKB: 60, clean: false, sources: DSSSB, checked: DSSSB_DATE, notes: DSSSB_NOTE },
     { id: 'custom', group: G_OWN, label: { hi: 'अपना साइज़ और KB डालें', en: 'Enter your own size and KB' }, custom: true, clean: false, sources: [] }
   ];
   window.AS_DECL = 'I, ________ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.';

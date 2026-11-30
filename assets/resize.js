@@ -51,7 +51,8 @@
       if (p.decl) html += '<p class="small"><b>' + esc(T('घोषणा का पाठ (अपने हाथ से अंग्रेज़ी में लिखें):', 'Declaration text (write it by hand in English):')) + '</b><br>' + esc(window.AS_DECL) + '</p>' +
         '<p class="small muted">' + esc(T('SBI (PO 2026-27 और क्लर्क 2026) में नाम के बाद जन्मतिथि और अंत में ऐसा वाक्य भी है: "The signature, photograph and left-hand thumb impression is of mine." सही शब्द अपनी अधिसूचना से ही लिखें।', 'SBI (PO 2026-27 and Clerk 2026) adds your date of birth after the name and ends with a line like: "The signature, photograph and left-hand thumb impression is of mine." Copy the exact words from your own notice.')) + '</p>';
       html += '<p class="small muted">' + esc(T('अगर सबसे अच्छी क्वालिटी पर भी फ़ाइल न्यूनतम KB से छोटी रहे, तो हम फ़ाइल में एक खाली टिप्पणी-भाग जोड़ते हैं; पिक्सेल और तस्वीर नहीं बदलते।', 'If the file is still under the minimum KB at top quality, we add a blank comment block inside the file; the pixels and the picture do not change.')) + '</p>';
-      html += '<div class="src">' + esc(T('स्रोत (आधिकारिक अधिसूचना, 19 नवंबर 2026 को जाँची):', 'Source (official notice, checked 19 Nov 2026):')) + '<ul>';
+      var when = p.checked || { hi: '19 नवंबर 2026', en: '19 Nov 2026' };
+      html += '<div class="src">' + esc(T('स्रोत (आधिकारिक अधिसूचना, ' + when.hi + ' को जाँची):', 'Source (official notice, checked ' + when.en + '):')) + '<ul>';
       p.sources.forEach(function (s) { html += '<li><a href="' + s.url + '" rel="noopener" target="_blank">' + esc(s.t) + '</a></li>'; });
       html += '</ul>' + esc(T('नई भर्ती में नियम बदल सकते हैं। अपलोड से पहले अपनी अधिसूचना से मिलान करें।', 'Rules can change with each new recruitment. Match against your own notice before uploading.')) + '</div>';
       $('clean').checked = !!p.clean;
@@ -115,6 +116,11 @@
     }
     if (it.id === 'pixels') {
       var got = it.w + '×' + it.h;
+      if (it.min) {
+        var need = p.minW + '×' + p.minH;
+        return it.status === 'ok' ? T('पिक्सेल ' + got + ' हैं, कम से कम ' + need + ' px की शर्त पूरी।', 'Pixels are ' + got + ', at least ' + need + ' px as the rule asks.')
+          : T('पिक्सेल ' + got + ' हैं, नियम कम से कम ' + need + ' px माँगता है।', 'Pixels are ' + got + '; the rule asks for at least ' + need + ' px.');
+      }
       if (it.approx) {
         var r = (p.w / p.h).toFixed(1);
         return it.status === 'ok' ? T('आकार (' + got + ' px) नियम के अनुपात से मेल खाता है।', 'The shape (' + got + ' px) matches the rule\'s proportions.')
@@ -286,8 +292,10 @@
     var fixed = !!(p.w && p.h), w, h, changed = null;
     if (fixed) { w = p.w; h = p.h; } else {
       var s = Math.min(1, 1200 / Math.max(S.box.w, S.box.h));
+      if (p.minW && p.minH) s = Math.max(s, p.minW / S.box.w, p.minH / S.box.h); // never below a "minimum pixels" rule
       w = Math.max(1, Math.round(S.box.w * s)); h = Math.max(1, Math.round(S.box.h * s));
     }
+    var tooSmall = function (w2, h2) { return p.minW && p.minH && (w2 < p.minW || h2 < p.minH); };
     for (var attempt = 0; attempt < 16; attempt++) {
       var c = render(w, h, p.clean);
       var top = await enc(c, 1.0, p.dpi);
@@ -300,7 +308,7 @@
       }
       var low = await enc(c, 0.05, p.dpi);
       if (low.size > maxB) {
-        if (w < 40) break;
+        if (w < 40 || tooSmall(Math.round(w * 0.85), Math.round(h * 0.85))) break;
         w = Math.round(w * 0.85); h = Math.round(h * 0.85); changed = 'down'; continue;
       }
       var best = top, q = 1.0;

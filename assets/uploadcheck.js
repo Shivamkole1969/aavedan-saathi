@@ -25,7 +25,7 @@
   }
 
   // f: { head: Uint8Array (first 64+ bytes), bytes: file size, w, h }
-  // p: { minKB, maxKB, w?, h?, dpi?, approx? }
+  // p: { minKB, maxKB, w?, h?, dpi?, approx?, minW?, minH? }
   // Returns { items: [{ id, status: 'ok'|'bad'|'edge'|'unknown', ... }], allOk }
   // KB as in resize.js: the minimum counts 1 KB = 1024 bytes and the maximum 1 KB = 1000 bytes, so a file that
   // passes here passes either way a portal counts. A file between the two readings is 'edge'.
@@ -47,6 +47,9 @@
         ok = Math.abs(a - want) / want <= 0.05;
       } else ok = f.w === p.w && f.h === p.h;
       items.push({ id: 'pixels', status: ok ? 'ok' : 'bad', w: f.w, h: f.h, approx: !!p.approx });
+    } else if (p.minW && p.minH) {
+      // "minimum resolution" rules (e.g. DSSSB ID proof): any size at or above the minimum passes.
+      items.push({ id: 'pixels', status: f.w >= p.minW && f.h >= p.minH ? 'ok' : 'bad', w: f.w, h: f.h, min: true });
     }
 
     if (p.dpi) {
