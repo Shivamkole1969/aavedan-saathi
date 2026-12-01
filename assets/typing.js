@@ -210,22 +210,36 @@
       '<a href="https://sscer.org/matter/TypeDEST_Guidelines_20062022" target="_blank" rel="noopener">sscer.org</a>. ' +
       esc(T('गति के लक्ष्य: ', 'Speed targets: ')) + '<a href="https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2025.pdf" target="_blank" rel="noopener">SSC CHSL 2025</a> ' + esc(T('नोटिस (23.06.2025), पैरा 13.8.13.6-7।', 'notice (23.06.2025), paras 13.8.13.6-7.')) + '</p>';
     var hist = saveHistory({ at: Date.now(), lang: S.lang, kbd: S.kbd, mins: S.mins, secs: secs, gross: gross, net: net, pct: pct, words: r.typedWords });
-    html += historyHtml(hist);
     html += '<div class="btns"><button class="btn" type="button" id="again">' + esc(T('फिर से टेस्ट दें', 'Take the test again')) + '</button></div>';
     var box = $('report');
     box.innerHTML = html;
     box.classList.remove('hidden');
     $('again').addEventListener('click', function () { reset(); $('typebox').focus(); });
-    if ($('histClear')) $('histClear').addEventListener('click', function () {
-      try { localStorage.removeItem(HIST_KEY); } catch (e) {}
-      $('histBox').innerHTML = '<p class="small muted">' + esc(T('पुराने परिणाम मिटा दिए गए।', 'Your saved results were cleared.')) + '</p>';
-    });
+    showHistory(hist);
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function stat(v, l) { return '<div class="stat"><b>' + esc(v) + '</b>' + esc(l) + '</div>'; }
 
   // ---- your last results (this browser only) ----
+  // Shown in its own card (#histCard) when the page opens and after every result.
+  function loadHistory() {
+    if (!window.ASHistory) return [];
+    try { return window.ASHistory.parse(localStorage.getItem(HIST_KEY)); } catch (e) { return []; }
+  }
+
+  function showHistory(list) {
+    var c = $('histCard');
+    if (!c) return;
+    if (!list.length) { c.innerHTML = ''; c.classList.add('hidden'); return; }
+    c.innerHTML = historyHtml(list);
+    c.classList.remove('hidden');
+    $('histClear').addEventListener('click', function () {
+      try { localStorage.removeItem(HIST_KEY); } catch (e) {}
+      c.innerHTML = '<p class="small muted">' + esc(T('पुराने परिणाम मिटा दिए गए।', 'Your saved results were cleared.')) + '</p>';
+    });
+  }
+
   // A result with fewer than 5 typed words (an early Submit) is not saved.
   function saveHistory(o) {
     var H = window.ASHistory, list = [];
@@ -268,6 +282,9 @@
   document.addEventListener('DOMContentLoaded', function () {
     var params = new URLSearchParams(location.search);
     fillPassages(); buildOsk(); reset();
+    showHistory(loadHistory());
+    // the table's words follow the language button
+    document.addEventListener('as-lang', function () { if ($('histClear')) showHistory(loadHistory()); });
     if (params.get('custom') === '1') {
       var saved = '';
       try { saved = localStorage.getItem(CUSTOM_KEY) || ''; } catch (e) {}
