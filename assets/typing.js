@@ -5,6 +5,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var S = { lang: 'hi', idx: 0, mins: 10, start: 0, timer: null, done: false, keys: 0, passage: '', kbd: 'uni', raw: '', custom: '', shift: false };
   var CUSTOM_KEY = 'as-custom-passage';
+  var HIST_KEY = 'as-typing-history';
   var TOUCH = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   function T(hi, en) { return window.ASLang() === 'en' ? en : hi; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -27,8 +28,9 @@
   function text() {
     if (S.idx === 'custom') return S.custom || T('ऊपर अपना पाठ पेस्ट करें और "इस पाठ से टेस्ट तैयार करें" दबाएँ।', 'Paste your passage above and press "Use this passage".');
     var L = list(), t = L[S.idx].text;
-    // 10 and 15-minute tests get a second passage so a fast typist does not run out.
-    if (S.mins >= 10) t += ' ' + L[(S.idx + 1) % L.length].text;
+    // Longer tests join the next passages so a fast typist does not run out: 10 minutes = 2, 15 minutes = 3.
+    var n = S.mins >= 15 ? 3 : S.mins >= 10 ? 2 : 1;
+    for (var k = 1; k < n; k++) t += ' ' + L[(S.idx + k) % L.length].text;
     return t;
   }
 
@@ -207,15 +209,53 @@
     html += '<p class="src">' + esc(T('गलतियों के नियम: SSC, "Revised guidelines for evaluation of typing test/DEST scripts (English/Hindi)", 20.06.2022: ', 'Mistake rules: SSC, "Revised guidelines for evaluation of typing test/DEST scripts (English/Hindi)", 20.06.2022: ')) +
       '<a href="https://sscer.org/matter/TypeDEST_Guidelines_20062022" target="_blank" rel="noopener">sscer.org</a>. ' +
       esc(T('गति के लक्ष्य: ', 'Speed targets: ')) + '<a href="https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2025.pdf" target="_blank" rel="noopener">SSC CHSL 2025</a> ' + esc(T('नोटिस (23.06.2025), पैरा 13.8.13.6-7।', 'notice (23.06.2025), paras 13.8.13.6-7.')) + '</p>';
+    var hist = saveHistory({ at: Date.now(), lang: S.lang, kbd: S.kbd, mins: S.mins, secs: secs, gross: gross, net: net, pct: pct, words: r.typedWords });
+    html += historyHtml(hist);
     html += '<div class="btns"><button class="btn" type="button" id="again">' + esc(T('फिर से टेस्ट दें', 'Take the test again')) + '</button></div>';
     var box = $('report');
     box.innerHTML = html;
     box.classList.remove('hidden');
     $('again').addEventListener('click', function () { reset(); $('typebox').focus(); });
+    if ($('histClear')) $('histClear').addEventListener('click', function () {
+      try { localStorage.removeItem(HIST_KEY); } catch (e) {}
+      $('histBox').innerHTML = '<p class="small muted">' + esc(T('पुराने परिणाम मिटा दिए गए।', 'Your saved results were cleared.')) + '</p>';
+    });
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function stat(v, l) { return '<div class="stat"><b>' + esc(v) + '</b>' + esc(l) + '</div>'; }
+
+  // ---- your last results (this browser only) ----
+  // A result with fewer than 5 typed words (an early Submit) is not saved.
+  function saveHistory(o) {
+    var H = window.ASHistory, list = [];
+    if (!H) return list;
+    try { list = H.parse(localStorage.getItem(HIST_KEY)); } catch (e) { return list; }
+    if (o.words >= 5) {
+      list = H.add(list, H.entry(o));
+      try { localStorage.setItem(HIST_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+    return list;
+  }
+
+  function historyHtml(list) {
+    if (!list.length) return '';
+    var html = '<div id="histBox"><h2>' + esc(T('आपके पिछले परिणाम', 'Your last results')) + '</h2><div class="tablewrap"><table><tr><th>' +
+      esc(T('कब', 'When')) + '</th><th>' + esc(T('टेस्ट', 'Test')) + '</th><th>' + esc(T('ग्रॉस', 'Gross')) + '</th><th>' +
+      esc(T('नेट', 'Net')) + '</th><th>' + esc(T('गलती %', 'Mistake %')) + '</th></tr>';
+    list.forEach(function (e) {
+      var d = new Date(e.at);
+      var when = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      var kind = e.lang === 'en' ? 'English' : (e.kbd === 'kd' ? T('हिंदी कृतिदेव', 'Hindi Krutidev') : T('हिंदी यूनिकोड', 'Hindi Unicode'));
+      html += '<tr><td>' + esc(when) + '</td><td>' + esc(kind + ' · ' + e.mins + T(' मिनट', ' min')) + '</td><td>' + esc(e.gross) + '</td><td>' + esc(e.net) +
+        '</td><td>' + esc(e.pct.toFixed(2)) + '</td></tr>';
+    });
+    html += '</table></div><p class="small muted">' + esc(T(
+      'आखिरी ' + window.ASHistory.CAP + ' परिणाम सिर्फ़ इसी फ़ोन/कंप्यूटर के ब्राउज़र में रखे जाते हैं, कहीं भेजे नहीं जाते। स्पीड wpm में।',
+      'The last ' + window.ASHistory.CAP + ' results are kept only in this browser on this phone or computer and are never sent anywhere. Speeds in wpm.')) + '</p>' +
+      '<div class="btns"><button class="btn secondary" type="button" id="histClear">' + esc(T('पुराने परिणाम मिटाएँ', 'Clear saved results')) + '</button></div></div>';
+    return html;
+  }
 
   function label(t) {
     var hi = { omission: 'पूरी: शब्द छूटा', addition: 'पूरी: शब्द जोड़ा', repetition: 'पूरी: शब्द दोहराया', spelling: 'पूरी: वर्तनी', substitution: 'पूरी: गलत शब्द', incomplete: 'पूरी: अधूरा शब्द',
