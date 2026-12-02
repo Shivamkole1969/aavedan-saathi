@@ -1,4 +1,5 @@
-// Upload presets. Every number comes from the official notice named in `sources` (re-checked 19 Nov 2026; first checked 12 Nov 2026; DSSSB added 30 Nov 2026).
+// Upload presets. Every number comes from the official notice named in `sources` (re-checked 19 Nov 2026; first checked 12 Nov 2026; DSSSB added 30 Nov 2026;
+// UPSC links moved to upsc.gov.in/uploads/ and NDA/CDS 2027 notices added 2 Dec 2026). tools/check_links.sh checks every source link.
 // Add a preset only after reading its official PDF; never from a blog.
 (function () {
   var IBPS_SBI = [
@@ -14,15 +15,21 @@
     { t: 'SSC GD Constable 2026, notice F. No. HQ-C-3007/10/2025-C-3 (01.12.2025), para 8.7', url: SSC_BASE + 'Notice_of_CTGD_2026.pdf' },
     { t: 'SSC MTS 2025, notice F. No. E/15/2025-C-2 (26.06.2025), para 10', url: SSC_BASE + 'Notice_of_adv_mts_2025.pdf' }
   ];
-  var UPSC = [
-    { t: 'UPSC IES/ISS 2026, Notice No. 07/2026 (11.02.2026), p. 26', url: 'https://www.upsc.gov.in/sites/default/files/Exam_Notification_IES_ISS_Eng_11022026.pdf' },
-    { t: 'UPSC CAPF (AC) 2026, Notice No. 08/2026 (20.02.2026), p. 15', url: 'https://www.upsc.gov.in/sites/default/files/ExamNotifi_CAPF_AC_Exam_2026_Eng_20022026.pdf' },
-    { t: 'UPSC ESE 2027, Notice No. 02/2027-ENGG (16.09.2026), instruction 4: photo and signature 20-300 KB each', url: 'https://www.upsc.gov.in/sites/default/files/Notif-ESEP-2027-Engl-160926.pdf' }
+  var UP = 'https://www.upsc.gov.in/uploads/';
+  var UPSC_DEF = [
+    { t: 'UPSC NDA & NA (I) 2027, Notice No. 03/2027 (02.12.2026), p. 2, Notes 2-4: no KB limit, see the portal', url: UP + '2026/09/Notif-NDANA-I-27-Engl-02122027.pdf' },
+    { t: 'UPSC CDS (I) 2027, Notice No. 04/2027 (02.12.2026), p. 2, Notes 2-4: no KB limit, see the portal', url: UP + '2026/09/Notif-CDSE-I-27-Engl-02122027.pdf' }
   ];
-  var UPSC_SIGN = UPSC.concat([{ t: 'UPSC CSE 2026, Notice No. 05/2026-CSE (04.02.2026), p. 2', url: 'https://www.upsc.gov.in/sites/default/files/Notif-CSP-2026-Engl-060226Rev.pdf' }]);
+  var UPSC = [
+    { t: 'UPSC IES/ISS 2026, Notice No. 07/2026 (11.02.2026), p. 26', url: UP + '2026/05/Indian-Economic-Service-Indian-Statistical-Service-Examination-2026-Notice-E.pdf' },
+    { t: 'UPSC CAPF (AC) 2026, Notice No. 08/2026 (20.02.2026), p. 15', url: UP + '2026/07/ExamNotifi_CAPF_AC_Exam_2026_Eng_20022026.pdf' },
+    { t: 'UPSC ESE 2027, Notice No. 02/2027-ENGG (16.09.2026), instruction 4: photo and signature 20-300 KB each', url: UP + '2026/09/Notif-ESEP-2027-Engl-160926.pdf' }
+  ].concat(UPSC_DEF);
+  var UPSC_SIGN = UPSC.concat([{ t: 'UPSC CSE 2026, Notice No. 05/2026-CSE (04.02.2026), p. 2', url: UP + '2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf' }]);
+  var UPSC_DATE = { hi: '2 दिसंबर 2026', en: '2 Dec 2026' };
   var G_IBPS = { hi: 'IBPS PO/क्लर्क 2026 · SBI PO 2026-27 · SBI क्लर्क 2026', en: 'IBPS PO/Clerk 2026 · SBI PO 2026-27 · SBI Clerk 2026' };
   var G_SSC = { hi: 'SSC CGL/CHSL 2026 · GD 2026 · MTS 2025', en: 'SSC CGL/CHSL 2026 · GD 2026 · MTS 2025' };
-  var G_UPSC = { hi: 'UPSC (2026 और ESE 2027 की अधिसूचनाएँ)', en: 'UPSC (2026 and ESE 2027 notices)' };
+  var G_UPSC = { hi: 'UPSC (2026, ESE 2027 और NDA/CDS 2027 की अधिसूचनाएँ)', en: 'UPSC (2026, ESE 2027 and NDA/CDS 2027 notices)' };
   var G_DSSSB = { hi: 'DSSSB (OARS पंजीकरण) · विज्ञापन 06/2026', en: 'DSSSB (OARS registration) · Advt. 06/2026' };
   var DSSSB = [{ t: 'DSSSB Advt. No. 06/2026, No. F.1(449)/P&P/DSSSB/2026/Advt./5183 (06.11.2026), Annexure II, items 3 and 13, p. 26', url: 'https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/final_advt_06_2026_j_e_electrical_mts.pdf' }];
   var DSSSB_NOTE = {
@@ -57,11 +64,11 @@
       notes: { hi: 'CGL/CHSL 2026 नोटिस के अपलोड-निर्देशों में 4.0×2.0 cm लिखा है (पैरा 9.6 में 6.0×2.0 cm)। जो आपका फॉर्म माँगे, वही चुनें। 472×236 px = 4.0×2.0 cm, 300 DPI पर।', en: 'The upload steps in the CGL/CHSL 2026 notices say 4.0×2.0 cm (para 9.6 says 6.0×2.0 cm). Use whichever your form asks for. 472×236 px = 4.0×2.0 cm at 300 DPI.' },
       extra: SSC_PHOTO },
     { id: 'upsc-photo', group: G_UPSC, label: { hi: 'फोटो: .jpg, 20-200 KB', en: 'Photo: .jpg, 20-200 KB' },
-      minKB: 20, maxKB: 200, clean: false, sources: UPSC,
-      notes: { hi: 'इन दो 2026 नोटिस से केवल KB सीमा ली गई है; पिक्सेल साइज़ हमने यहाँ नहीं जाँचा। CSE, NDA, CDS के लिए अपनी अधिसूचना ज़रूर देखें। UPSC ESE 2027 नोटिस (16.09.2026) में फोटो और हस्ताक्षर दोनों 20-300 KB हैं; यहाँ बनी 20-200 KB फ़ाइल उस सीमा में भी आती है।', en: 'Only the KB range is taken from these two 2026 notices; the pixel size was not checked here. For CSE, NDA or CDS, check your own notice. The UPSC ESE 2027 notice (16.09.2026) allows 20-300 KB for both photo and signature; a file made here at 20-200 KB also fits that range.' } },
+      minKB: 20, maxKB: 200, clean: false, sources: UPSC, checked: UPSC_DATE,
+      notes: { hi: 'KB सीमा IES/ISS और CAPF 2026 नोटिस से ली गई है; पिक्सेल साइज़ हमने यहाँ नहीं जाँचा। UPSC ESE 2027 नोटिस (16.09.2026) में फोटो और हस्ताक्षर दोनों 20-300 KB हैं; यहाँ बनी 20-200 KB फ़ाइल उसमें भी आती है। NDA और CDS 2027 (नोटिस 2 दिसंबर 2026, आवेदन 22 दिसंबर 2026 शाम 6 बजे तक): नोटिस में KB सीमा नहीं लिखी, वह upsconline.nic.in के अपलोड पेज पर देखें। फॉर्म भरते समय फोटो अपलोड करने के साथ कैमरे से लाइव फोटो भी लेनी होती है; दोनों साफ़ हों।', en: 'The KB range comes from the IES/ISS and CAPF 2026 notices; the pixel size was not checked here. The UPSC ESE 2027 notice (16.09.2026) allows 20-300 KB for photo and signature; a file made here at 20-200 KB also fits. NDA and CDS 2027 (notices of 2 Dec 2026, apply by 22 Dec 2026, 6 PM): the notices give no KB limit; check the upload page on upsconline.nic.in. Besides uploading a photo, you also take a live photo with the camera while filling the form; both must be clear.' } },
     { id: 'upsc-sign', group: G_UPSC, label: { hi: 'हस्ताक्षर: .jpg, 20-100 KB', en: 'Signature: .jpg, 20-100 KB' },
-      minKB: 20, maxKB: 100, clean: true, sources: UPSC_SIGN,
-      notes: { hi: 'CSE 2026 नोटिस: सफ़ेद कागज़ पर काली स्याही से तीन बार, एक के नीचे एक हस्ताक्षर। ESE 2027 नोटिस में 20-300 KB है; यहाँ बनी 20-100 KB फ़ाइल उसमें भी आती है।', en: 'CSE 2026 notice: sign three times, one below the other, in black ink on white paper. The ESE 2027 notice allows 20-300 KB; a file made here at 20-100 KB also fits.' } },
+      minKB: 20, maxKB: 100, clean: true, sources: UPSC_SIGN, checked: UPSC_DATE,
+      notes: { hi: 'CSE 2026 और NDA/CDS 2027 नोटिस: सादे सफ़ेद कागज़ पर काली स्याही से तीन बार, एक के नीचे एक हस्ताक्षर करें और वही स्कैन अपलोड करें। ESE 2027 नोटिस में 20-300 KB है; यहाँ बनी 20-100 KB फ़ाइल उसमें भी आती है। NDA/CDS 2027 नोटिस में KB सीमा नहीं लिखी; upsconline.nic.in का अपलोड पेज देखें।', en: 'CSE 2026 and NDA/CDS 2027 notices: sign three times, one below the other, in black ink on plain white paper, and upload that scan. The ESE 2027 notice allows 20-300 KB; a file made here at 20-100 KB also fits. The NDA/CDS 2027 notices give no KB limit; check the upload page on upsconline.nic.in.' } },
     { id: 'dsssb-id-pan', group: G_DSSSB, label: { hi: 'पहचान पत्र (PAN/ड्राइविंग लाइसेंस): 15-60 KB, कम से कम 300×200 px', en: 'ID proof (PAN/Driving Licence): 15-60 KB, at least 300×200 px' },
       minW: 300, minH: 200, minKB: 15, maxKB: 60, clean: false, sources: DSSSB, checked: DSSSB_DATE, notes: DSSSB_NOTE },
     { id: 'dsssb-id-voter', group: G_DSSSB, label: { hi: 'पहचान पत्र (वोटर कार्ड): 15-60 KB, कम से कम 200×300 px', en: 'ID proof (Voter card): 15-60 KB, at least 200×300 px' },
