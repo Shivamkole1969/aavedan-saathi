@@ -377,6 +377,20 @@
       $('result').classList.add('hidden');
       renderCheck();
     });
+    // Pick a preset from the link (?p=upsc-sign) or from an in-page button (data-preset="upsc-photo").
+    function pick(id) {
+      if (!PRESETS.some(function (p) { return p.id === id; })) return false;
+      $('preset').value = id;
+      $('preset').dispatchEvent(new Event('change'));
+      return true;
+    }
+    var fromLink = new URLSearchParams(location.search).get('p');
+    if (fromLink) pick(fromLink);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'), function (b) {
+      b.addEventListener('click', function () {
+        if (pick(b.getAttribute('data-preset'))) $('preset').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
     ['cw', 'ch'].forEach(function (id) { $(id).addEventListener('change', function () { S.box = null; resetBox(); draw(); }); });
     ['cw', 'ch', 'cmin', 'cmax', 'cdpi'].forEach(function (id) { $(id).addEventListener('change', renderCheck); });
     $('file').addEventListener('change', function (e) { loadFile(e.target.files[0]); });
