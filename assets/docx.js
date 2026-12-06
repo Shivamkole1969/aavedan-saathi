@@ -398,7 +398,7 @@
     }
     doc.parts.forEach(function (part) {
       var tokens = part.tokens, touched = [];
-      function touch(run) { if (touched.indexOf(run) < 0) touched.push(run); }
+      function touch(run) { if (!run.touched) { run.touched = true; touched.push(run); } }
       part.paras.forEach(function (para) {
         var list;
         if (k2u) {
@@ -408,7 +408,8 @@
           para.items.forEach(function (it) {
             if (it.type !== 't' || !DEV.test(it.text) || !LATIN.test(it.text)) return;
             var run = it.run;
-            if (run.other || run.texts !== 1) { stats.skipped++; it.skip = true; return; }
+            // a run we cannot split is left alone as a whole, so its English never ends up in the Kruti Dev font
+            if (run.other || run.texts !== 1) { stats.skipped++; it.skip = true; run.keep = true; return; }
             var before = serialize(tokens.slice(run.rPrOpen >= 0 ? run.rPrOpen : run.rPrSelf, (run.rPrOpen >= 0 ? run.rPrClose : run.rPrSelf) + 1));
             if (run.rPrOpen < 0 && run.rPrSelf < 0) before = '';
             retarget(tokens, run, target, false);
@@ -424,7 +425,7 @@
             tokens[run.open].raw = xml;
             it.skip = true; part.changed = true;
           });
-          list = groups(para.items, function (it) { return !it.skip && DEV.test(it.text) && !LATIN.test(it.text); });
+          list = groups(para.items, function (it) { return !it.skip && !it.run.keep && DEV.test(it.text) && !LATIN.test(it.text); });
         }
         list.forEach(function (group) {
           var texts = group.map(function (it) { return it.text; });
