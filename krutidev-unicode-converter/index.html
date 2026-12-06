@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Krutidev to Unicode Converter and Unicode to Krutidev | कृतिदेव यूनिकोड कन्वर्टर | Aavedan Saathi</title>
-<meta name="description" content="Krutidev to Unicode converter and Unicode to Krutidev, free and in your browser. Kruti Dev 010 का टेक्स्ट (जैसे Hkkjr ljdkj) पेस्ट करें और यूनिकोड हिंदी (भारत सरकार) पाएँ, या उल्टा। मुफ़्त, बिना लॉगिन, बिना विज्ञापन। टेक्स्ट आपके ब्राउज़र में ही बदलता है।">
+<title>Krutidev to Unicode Converter: Text and Word File (.docx), Kruti Dev to Mangal | कृतिदेव यूनिकोड कन्वर्टर | Aavedan Saathi</title>
+<meta name="description" content="Krutidev to Unicode converter and Unicode to Krutidev, free and in your browser. Also converts a whole Word file (.docx) from Kruti Dev to Mangal (Unicode) and back, keeping the formatting. Kruti Dev 010 का टेक्स्ट (जैसे Hkkjr ljdkj) पेस्ट करें और यूनिकोड हिंदी (भारत सरकार) पाएँ, या उल्टा। मुफ़्त, बिना लॉगिन, बिना विज्ञापन। टेक्स्ट आपके ब्राउज़र में ही बदलता है।">
 <meta property="og:image" content="https://shivamkole1969.github.io/aavedan-saathi/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,8 +20,8 @@
   <button class="langbtn" id="langbtn" type="button">English</button>
 </div></header>
 <main class="wrap">
-  <h1><span class="hi">कृतिदेव ↔ यूनिकोड कन्वर्टर</span><span class="en">Krutidev ↔ Unicode converter</span><span class="kw">Krutidev to Unicode converter · Unicode to Krutidev</span></h1>
-  <p class="lead"><span class="hi">Kruti Dev 010 में टाइप किया टेक्स्ट (जैसे <code>Hkkjr ljdkj</code>) यूनिकोड हिंदी (भारत सरकार) में बदलें, या उल्टा। टेक्स्ट आपके ब्राउज़र में ही बदलता है, कहीं भेजा नहीं जाता।</span><span class="en">Turn text typed in Kruti Dev 010 (such as <code>Hkkjr ljdkj</code>) into Unicode Hindi (भारत सरकार), or the other way round. The text is converted in your browser and is never sent anywhere.</span></p>
+  <h1><span class="hi">कृतिदेव ↔ यूनिकोड कन्वर्टर</span><span class="en">Krutidev ↔ Unicode converter</span><span class="kw">Krutidev to Unicode converter · Unicode to Krutidev · Kruti Dev to Mangal · Word file (.docx)</span></h1>
+  <p class="lead"><span class="hi">Kruti Dev 010 में टाइप किया टेक्स्ट (जैसे <code>Hkkjr ljdkj</code>) यूनिकोड हिंदी (भारत सरकार) में बदलें, या उल्टा। टेक्स्ट आपके ब्राउज़र में ही बदलता है, कहीं भेजा नहीं जाता। नया: <a href="#docx">पूरी Word फ़ाइल (.docx)</a> भी बदलें।</span><span class="en">Turn text typed in Kruti Dev 010 (such as <code>Hkkjr ljdkj</code>) into Unicode Hindi (भारत सरकार), or the other way round. The text is converted in your browser and is never sent anywhere. New: convert a <a href="#docx">whole Word file (.docx)</a> too.</span></p>
 
   <div class="card">
     <label for="dir"><span class="hi">दिशा</span><span class="en">Direction</span></label>
@@ -47,6 +47,48 @@
     <p id="latinNote" class="note small hidden"><span class="hi">आपके पाठ में अंग्रेज़ी अक्षर हैं। कृतिदेव फ़ॉन्ट में वे हिंदी जैसे दिखेंगे, इसलिए अंग्रेज़ी शब्दों को किसी अंग्रेज़ी फ़ॉन्ट में रखें।</span><span class="en">Your text has English letters. In the Kruti Dev font they will look like Hindi, so keep English words in an English font.</span></p>
   </div>
 
+
+  <div class="card" id="docx">
+    <h2><span class="hi">पूरी Word फ़ाइल (.docx) बदलें</span><span class="en">Convert a whole Word file (.docx)</span></h2>
+    <p><span class="hi">फ़ाइल का कृतिदेव टेक्स्ट यूनिकोड (Mangal) में बदलता है, या यूनिकोड हिंदी को कृतिदेव में। बोल्ड, साइज़, टेबल, तस्वीरें और पेज वैसे ही रहते हैं। फ़ाइल आपके ब्राउज़र में ही बदलती है, कहीं अपलोड नहीं होती।</span><span class="en">Turns the Kruti Dev text of a file into Unicode (Mangal), or Unicode Hindi into Kruti Dev. Bold, sizes, tables, pictures and pages stay as they are. The file is converted in your browser and is not uploaded anywhere.</span></p>
+    <label for="docxDir"><span class="hi">दिशा</span><span class="en">Direction</span></label>
+    <select id="docxDir">
+      <option value="k2u" data-hi="कृतिदेव → यूनिकोड (Mangal)" data-en="Kruti Dev → Unicode (Mangal)">कृतिदेव → यूनिकोड (Mangal)</option>
+      <option value="u2k" data-hi="यूनिकोड → कृतिदेव (Kruti Dev 010)" data-en="Unicode → Kruti Dev (Kruti Dev 010)">यूनिकोड → कृतिदेव (Kruti Dev 010)</option>
+    </select>
+    <label for="docxFile"><span class="hi">.docx फ़ाइल चुनें</span><span class="en">Choose a .docx file</span></label>
+    <input type="file" id="docxFile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    <p id="docxMsg" class="note small hidden" role="status"></p>
+    <div id="docxFonts" class="hidden">
+      <p class="fontlist-head"><b><span class="hi">इन फ़ॉन्ट का टेक्स्ट बदलें</span><span class="en">Convert the text in these fonts</span></b></p>
+      <div id="docxFontList" class="fontlist"></div>
+      <p id="docxOther" class="note small hidden"><span class="hi">आपने Kruti Dev के अलावा कोई फ़ॉन्ट चुना है। दूसरे पुराने फ़ॉन्ट (जैसे Chanakya) का कीबोर्ड अलग होता है, इसलिए नतीजा ग़लत हो सकता है। बदली हुई फ़ाइल ज़रूर पढ़ें।</span><span class="en">You ticked a font other than Kruti Dev. Other old fonts (such as Chanakya) use a different keyboard, so the result can be wrong. Do read the converted file.</span></p>
+      <label for="docxTarget"><span class="hi">नया फ़ॉन्ट</span><span class="en">New font</span></label>
+      <select id="docxTarget">
+        <option value="Mangal">Mangal</option>
+        <option value="Nirmala UI">Nirmala UI</option>
+        <option value="Noto Sans Devanagari">Noto Sans Devanagari</option>
+      </select>
+    </div>
+    <p id="docxHindi" class="small muted hidden"></p>
+    <div class="btns">
+      <button class="btn" id="docxGo" type="button" disabled><span class="hi">फ़ाइल बदलें</span><span class="en">Convert the file</span></button>
+    </div>
+    <div id="docxResult" class="hidden">
+      <p id="docxStats" role="status"></p>
+      <div class="btns"><a class="btn" id="docxDl" href="#"><span class="hi">बदली हुई फ़ाइल डाउनलोड करें</span><span class="en">Download the converted file</span></a></div>
+      <p class="small muted" id="docxPreviewLabel"></p>
+      <p id="docxPreview" class="preview" lang="hi"></p>
+    </div>
+    <ul class="small muted tips">
+      <li><span class="hi">यह सुविधा नई है (दिसंबर 2026)। अपनी असली फ़ाइल सँभालकर रखें; हम नई फ़ाइल बनाते हैं, पुरानी को नहीं छूते। बदली हुई फ़ाइल एक बार पढ़ लें।</span><span class="en">This feature is new (December 2026). Keep your original file; we make a new file and never touch the old one. Read the converted file once.</span></li>
+      <li><span class="hi">पुरानी <b>.doc</b> फ़ाइल हो तो Word में खोलें और File → Save As → "Word Document (.docx)" चुनें।</span><span class="en">For an old <b>.doc</b> file, open it in Word and choose File → Save As → "Word Document (.docx)".</span></li>
+      <li><span class="hi">हेडर, फ़ुटर, फ़ुटनोट, टेबल और टेक्स्ट बॉक्स का टेक्स्ट भी बदलता है। एक ही शब्द में दो तरह की फ़ॉर्मैटिंग हो तो पूरा शब्द पहले हिस्से की फ़ॉर्मैटिंग लेता है।</span><span class="en">Text in headers, footers, footnotes, tables and text boxes is converted too. If one word carries two kinds of formatting, the whole word takes the formatting of its first part.</span></li>
+      <li><span class="hi">Mangal फ़ॉन्ट Windows में पहले से होता है। फ़ोन या Mac पर Word कोई दूसरा हिंदी फ़ॉन्ट दिखा सकता है; टेक्स्ट वही रहता है।</span><span class="en">The Mangal font comes with Windows. On a phone or a Mac, Word may show another Hindi font; the text is the same.</span></li>
+      <li><span class="hi">कृतिदेव में बदली फ़ाइल उसी कंप्यूटर पर हिंदी दिखेगी जिसमें Kruti Dev 010 फ़ॉन्ट लगा है।</span><span class="en">A file converted to Kruti Dev shows as Hindi only on a computer that has the Kruti Dev 010 font.</span></li>
+    </ul>
+  </div>
+
   <div class="card">
     <h2><span class="hi">कैसे इस्तेमाल करें</span><span class="en">How to use it</span></h2>
     <ol class="steps">
@@ -61,6 +103,12 @@
     <p><b><span class="hi">कृतिदेव और यूनिकोड में क्या फ़र्क़ है?</span><span class="en">What is the difference between Krutidev and Unicode?</span></b><br>
     <span class="hi">कृतिदेव एक पुराना फ़ॉन्ट है: अंदर से टेक्स्ट अंग्रेज़ी अक्षर ही होते हैं, फ़ॉन्ट उन्हें हिंदी जैसा दिखाता है। इसलिए फ़ॉन्ट बदलते ही "भारत" "Hkkjr" बन जाता है। यूनिकोड (जैसे Mangal फ़ॉन्ट) में हर अक्षर सचमुच हिंदी अक्षर है, इसलिए वह हर फ़ोन, वेबसाइट और फॉर्म में सही दिखता है।</span>
     <span class="en">Kruti Dev is an old font: underneath, the text is English letters that the font draws as Hindi. Change the font and "भारत" turns into "Hkkjr". In Unicode (for example the Mangal font) every letter really is a Hindi letter, so it shows correctly on every phone, website and form.</span></p>
+    <p><b><span class="hi">Kruti Dev से Mangal में कैसे बदलें?</span><span class="en">How do I change Kruti Dev to Mangal?</span></b><br>
+    <span class="hi">Mangal एक यूनिकोड फ़ॉन्ट है, इसलिए "कृतिदेव से मंगल" का मतलब है कृतिदेव से यूनिकोड। थोड़ा टेक्स्ट हो तो ऊपर के डिब्बे में पेस्ट करें। पूरी फ़ाइल हो तो <a href="#docx">Word फ़ाइल वाला हिस्सा</a> इस्तेमाल करें: वह टेक्स्ट बदलकर फ़ॉन्ट भी Mangal कर देता है।</span>
+    <span class="en">Mangal is a Unicode font, so "Kruti Dev to Mangal" means Kruti Dev to Unicode. For a little text, paste it into the box at the top. For a whole document, use the <a href="#docx">Word file section</a>: it converts the text and also sets the font to Mangal.</span></p>
+    <p><b><span class="hi">क्या मेरी Word फ़ाइल कहीं अपलोड होती है?</span><span class="en">Is my Word file uploaded anywhere?</span></b><br>
+    <span class="hi">नहीं। फ़ाइल आपके ब्राउज़र के अंदर ही खुलती और बदलती है; इस पेज का कोई सर्वर नहीं है जहाँ वह जाए।</span>
+    <span class="en">No. The file is opened and converted inside your browser; this page has no server for it to go to.</span></p>
     <p><b><span class="hi">ऑनलाइन फॉर्म में कौन-सा टेक्स्ट डालें?</span><span class="en">Which text goes into an online form?</span></b><br>
     <span class="hi">यूनिकोड। कृतिदेव का टेक्स्ट फॉर्म में "Hkkjr" जैसा ही पहुँचेगा।</span><span class="en">Unicode. Krutidev text arrives in a form looking like "Hkkjr".</span></p>
     <p><b><span class="hi">क्या SSC टाइपिंग टेस्ट में कृतिदेव कीबोर्ड मिलता है?</span><span class="en">Does the SSC typing test offer a Krutidev keyboard?</span></b><br>
@@ -68,7 +116,7 @@
     <span class="en">The SSC CHSL 2023 Tier-II typing test instructions (point 6) list four Hindi keyboard layouts: Inscript, Krutidev, Remington GAIL and Remington CBI. Point 8 says the layout can also be changed during the test. Always check your own exam notice.</span></p>
     <p class="src"><span class="hi">स्रोत:</span><span class="en">Source:</span> SSC (Karnataka Kerala Region), "CHSLE-2023 Tier-II Typing Test: Other Important Instructions": <a href="https://www.ssckkr.kar.nic.in/CHSLE-23(T-2)_TT%20Instructions.pdf" target="_blank" rel="noopener">ssckkr.kar.nic.in</a></p>
     <p><b><span class="hi">कुछ शब्द अलग दिखें तो?</span><span class="en">What if some words look different?</span></b><br>
-    <span class="hi">पुराने फ़ॉन्ट में एक ही अक्षर को कई तरह से टाइप किया जाता है। हमने आम तरीक़ों की 143 जाँचें की हैं, फिर भी बदला हुआ टेक्स्ट एक बार पढ़ लें।</span><span class="en">In the old font the same letter can be typed several ways. We test the common ones with 143 checks, but read the converted text once anyway.</span></p>
+    <span class="hi">पुराने फ़ॉन्ट में एक ही अक्षर को कई तरह से टाइप किया जाता है। हमने आम तरीक़ों की 146 जाँचें की हैं, फिर भी बदला हुआ टेक्स्ट एक बार पढ़ लें।</span><span class="en">In the old font the same letter can be typed several ways. We test the common ones with 146 checks, but read the converted text once anyway.</span></p>
   </div>
 </main>
 <footer class="wrap">
@@ -77,6 +125,8 @@
   <p><span class="hi">डेवलपर के लिए: यही कन्वर्टर ओपन-सोर्स Rust लाइब्रेरी और कमांड-लाइन टूल के रूप में</span><span class="en">For developers: this converter as an open-source Rust library and command-line tool</span>: <a href="https://github.com/Shivamkole1969/krutidev-rs" rel="noopener">krutidev (GitHub)</a></p>
 </footer>
 <script src="../assets/krutidev.js"></script>
+<script src="../assets/docx.js"></script>
 <script src="../assets/convert.js"></script>
+<script src="../assets/docxui.js"></script>
 </body>
 </html>
