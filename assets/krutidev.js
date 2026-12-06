@@ -176,7 +176,8 @@
   var VSIGN = 'ािीुूृेैोौॅॉ';
 
   function toKrutidev(uni) {
-    var s = String(uni).normalize('NFC').replace(/[‌‍]/g, '');
+    // Marathi 'eyelash' र has two spellings: ऱ् and र् + zero-width joiner. Read the second as the first.
+    var s = String(uni).normalize('NFC').replace(/\u0930\u094D\u200D/g, '\u0931\u094D').replace(/[\u200C\u200D]/g, '');
     s = s.replace(/[\u0958-\u095F\u0929\u0931\u0934]/g, function (c) { return DECOMP[c]; });
     // reph: र् + consonant cluster -> cluster (+ vowel signs) + Z
     var i = s.indexOf('र्');
