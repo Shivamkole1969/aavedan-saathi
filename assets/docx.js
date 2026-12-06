@@ -460,7 +460,10 @@
   }
 
   var api = { load: load, fontList: fontList, hindiChars: hindiChars, isKrutiName: isKrutiName, convert: convert, save: save, text: text,
-    makeZip: makeZip, _convertWords: convertWords, _scriptPieces: scriptPieces, _tokenize: tokenize, _serialize: serialize };
+    makeZip: makeZip, _convertWords: convertWords, _scriptPieces: scriptPieces, _tokenize: tokenize, _serialize: serialize,
+    // shared with xlsx.js (Excel files are the same kind of zip of XML)
+    _x: { readZip: readZip, inflate: inflate, setData: setData, writeZip: writeZip, getAttr: getAttr, setAttr: setAttr, esc: esc, unesc: unesc,
+      fromSymbolRange: fromSymbolRange, fail: fail } };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.ASDocx = api;
 })(this);
