@@ -108,6 +108,11 @@
     }
     if (it.id === 'size') {
       var x = kbText(it.bytes);
+      if (!(p.minKB > 0)) {
+        if (it.status === 'ok') return T('साइज़ ' + x + ' KB है, अधिकतम ' + p.maxKB + ' KB के अंदर।', 'Size is ' + x + ' KB, within the ' + p.maxKB + ' KB maximum.');
+        if (it.status === 'edge') return T('साइज़ ' + x + ' KB है, ठीक अधिकतम ' + p.maxKB + ' KB के किनारे पर। कुछ पोर्टल 1 KB = 1000 bytes गिनते हैं, कुछ 1024, इसलिए यह अटक सकती है। सुरक्षित रहने के लिए नई फ़ाइल बनाएँ।',
+          'Size is ' + x + ' KB, right at the ' + p.maxKB + ' KB maximum. Some portals count 1 KB as 1000 bytes, others as 1024, so it may be refused. Make a new file to be safe.');
+      }
       if (it.status === 'ok') return T('साइज़ ' + x + ' KB है, सीमा ' + p.minKB + '-' + p.maxKB + ' KB के अंदर।', 'Size is ' + x + ' KB, inside the ' + p.minKB + '-' + p.maxKB + ' KB range.');
       if (it.status === 'edge') return T('साइज़ ' + x + ' KB है, ठीक सीमा (' + p.minKB + '-' + p.maxKB + ' KB) के किनारे पर। कुछ पोर्टल 1 KB = 1000 bytes गिनते हैं, कुछ 1024, इसलिए यह अटक सकती है। सुरक्षित रहने के लिए नई फ़ाइल बनाएँ।',
         'Size is ' + x + ' KB, right at the edge of the ' + p.minKB + '-' + p.maxKB + ' KB range. Some portals count 1 KB as 1000 bytes, others as 1024, so it may be refused. Make a new file to be safe.');
@@ -157,7 +162,26 @@
     box.classList.remove('hidden');
   }
 
-  function aspect() { var p = current(); return p.w && p.h ? p.w / p.h : null; }
+  // ---------- name and date band (for forms that ask for them printed on the photo) ----------
+  function capOn() { return !!(window.ASCaption && $('capOn') && $('capOn').checked); }
+  function capText() {
+    var C = window.ASCaption;
+    return { name: C.cleanName($('capName').value), date: C.formatDate($('capDate').value, $('capSep').value), iso: $('capDate').value };
+  }
+  function capFont(px) { return 'bold ' + px + 'px Arial, Helvetica, "Noto Sans", "Noto Sans Devanagari", sans-serif'; }
+  function drawCaption(g, w, h, cp) {
+    var lay = window.ASCaption.layout(w, h, cp.name, cp.date, function (t, px) { g.font = capFont(px); return g.measureText(t).width; });
+    g.fillStyle = '#fff'; g.fillRect(0, lay.photoH, w, lay.bandH);
+    g.fillStyle = '#000'; g.font = capFont(lay.size); g.textAlign = 'center'; g.textBaseline = 'middle';
+    lay.lines.forEach(function (ln) { g.fillText(ln.text, w / 2, ln.y); });
+    return lay;
+  }
+
+  function aspect() {
+    var p = current();
+    if (!(p.w && p.h)) return null;
+    return capOn() ? window.ASCaption.photoAspect(p.w, p.h) : p.w / p.h;
+  }
 
   function resetBox() {
     if (!S.src) return;
@@ -207,9 +231,10 @@
   }
 
   // ---------- output ----------
-  function render(w, h, clean) {
+  function render(w, h, clean, cp) {
     var b = S.box, src = S.src, sx = b.x, sy = b.y, sw = b.w, sh = b.h;
-    while (sw > w * 2 && sh > h * 2) {
+    var ph = cp ? h - window.ASCaption.band(h) : h; // the photo's own height; the rest is the name/date band
+    while (sw > w * 2 && sh > ph * 2) {
       var t = document.createElement('canvas');
       t.width = Math.round(sw / 2); t.height = Math.round(sh / 2);
       var tg = t.getContext('2d');
@@ -222,8 +247,9 @@
     var g = c.getContext('2d');
     g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
     g.imageSmoothingQuality = 'high';
-    g.drawImage(src, sx, sy, sw, sh, 0, 0, w, h);
-    if (clean) whiten(g, w, h);
+    g.drawImage(src, sx, sy, sw, sh, 0, 0, w, ph);
+    if (clean) whiten(g, w, ph);
+    c.capLay = cp ? drawCaption(g, w, h, cp) : null;
     return c;
   }
 
@@ -287,20 +313,21 @@
   }
 
   // KB limits: max uses 1 KB = 1000 bytes and min uses 1 KB = 1024 bytes, so the file passes either way a portal counts.
-  async function fit(p) {
+  async function fit(p, cp) {
     var minB = p.minKB * 1024, maxB = p.maxKB * 1000;
     var fixed = !!(p.w && p.h), w, h, changed = null;
     if (fixed) { w = p.w; h = p.h; } else {
       var s = Math.min(1, 1200 / Math.max(S.box.w, S.box.h));
       if (p.minW && p.minH) s = Math.max(s, p.minW / S.box.w, p.minH / S.box.h); // never below a "minimum pixels" rule
       w = Math.max(1, Math.round(S.box.w * s)); h = Math.max(1, Math.round(S.box.h * s));
+      if (cp) h = window.ASCaption.totalFor(h); // the band goes below the photo, so the file gets taller
     }
     var tooSmall = function (w2, h2) { return p.minW && p.minH && (w2 < p.minW || h2 < p.minH); };
     for (var attempt = 0; attempt < 16; attempt++) {
-      var c = render(w, h, p.clean);
+      var c = render(w, h, p.clean, cp), lay = c.capLay;
       var top = await enc(c, 1.0, p.dpi);
       if (top.size < minB && fixed) {
-        return { blob: await pad(top, minB + 512), w: w, h: h, q: 1.0, changed: 'pad' };
+        return { blob: await pad(top, minB + 512), w: w, h: h, q: 1.0, changed: 'pad', lay: lay };
       }
       if (top.size < minB) {
         if (w * 1.15 > 5000) break;
@@ -319,9 +346,9 @@
           if (b.size <= maxB) { best = b; q = m; lo = m; } else hi = m;
         }
       }
-      if (best.size < minB && fixed) return { blob: await pad(best, minB + 512), w: w, h: h, q: q, changed: 'pad' };
+      if (best.size < minB && fixed) return { blob: await pad(best, minB + 512), w: w, h: h, q: q, changed: 'pad', lay: lay };
       if (best.size < minB) { w = Math.round(w * 1.1); h = Math.round(h * 1.1); changed = 'up'; continue; }
-      return { blob: best, w: w, h: h, q: q, changed: fixed ? changed : null };
+      return { blob: best, w: w, h: h, q: q, changed: fixed ? changed : null, lay: lay };
     }
     return null;
   }
@@ -330,10 +357,17 @@
     var p = current();
     if (!S.src) return;
     if (p.minKB >= p.maxKB) { alert(T('न्यूनतम KB, अधिकतम KB से कम होना चाहिए।', 'Minimum KB must be below maximum KB.')); return; }
+    var cp = null;
+    if (capOn()) {
+      cp = capText();
+      if (!cp.name || !cp.date) { alert(T('नाम और फोटो खींचने की तारीख़ दोनों भरें, या नाम-तारीख़ वाला विकल्प हटाएँ।', 'Fill in both the name and the date the photo was taken, or untick the name and date option.')); return; }
+      if (window.ASCaption.inFuture(cp.iso)) { alert(T('फोटो की तारीख़ आज के बाद की नहीं हो सकती।', 'The photo date cannot be later than today.')); return; }
+    }
     var btn = $('makeBtn');
     btn.disabled = true; btn.textContent = T('बन रहा है…', 'Working…');
     try {
-      var r = await fit(p);
+      var r = await fit(p, cp);
+      if (r) r.cap = cp;
       await showResult(p, r);
     } finally {
       btn.disabled = false; btn.textContent = T('फ़ाइल बनाएँ', 'Make the file');
@@ -360,6 +394,10 @@
     html += checkList(c, p);
     if (!c.allOk) html += '<p class="bad">' + esc(T('ऊपर की एक जाँच सही नहीं है। अपलोड से पहले दूसरी फोटो, दूसरा फ्रेम या दूसरा साइज़ आज़माएँ।', 'One check above does not pass. Try another photo, frame or size before you upload.')) + '</p>';
     if (r.changed === 'pad') html += '<p class="note">' + esc(T('इतने पिक्सेल पर सबसे अच्छी क्वालिटी में भी फ़ाइल न्यूनतम KB से छोटी थी। पिक्सेल वही रखे गए हैं और फ़ाइल के अंदर एक खाली टिप्पणी-भाग जोड़ा गया है ताकि फ़ाइल न्यूनतम KB तक पहुँचे। तस्वीर पर इसका कोई असर नहीं होता।', 'At these pixels the file was under the minimum KB even at top quality. The pixels are kept exactly, and a blank comment block was added inside the file so it reaches the minimum KB. It does not change the picture.')) + '</p>';
+    if (r.cap) {
+      html += '<p class="note">' + esc(T('फोटो के नीचे सफ़ेद पट्टी में छपा है: ' + r.cap.name + ' · ' + r.cap.date + '। वर्तनी और तारीख़ एक बार मिला लें।', 'Printed in the white band below the photo: ' + r.cap.name + ' · ' + r.cap.date + '. Check the spelling and the date once.')) + '</p>';
+      if (r.lay && r.lay.small) html += '<p class="bad">' + esc(T('इस चौड़ाई में नाम लंबा है, इसलिए अक्षर छोटे (' + r.lay.size + ' px) हैं। फ़ाइल खोलकर देखें कि नाम साफ़ पढ़ा जाता है या नहीं।', 'The name is long for this width, so the letters are small (' + r.lay.size + ' px). Open the file and check that the name reads clearly.')) + '</p>';
+    }
     if (r.changed === 'down') html += '<p class="note">' + esc(T('फ़ाइल अधिकतम KB में लाने के लिए पिक्सेल घटाए गए (' + r.w + '×' + r.h + ')।', 'The pixels were reduced (' + r.w + '×' + r.h + ') to get under the maximum KB.')) + '</p>';
     html += '<div class="btns"><a class="btn" download="' + name + '" href="' + S.url + '">' + esc(T('डाउनलोड करें', 'Download')) + '</a></div>';
     html += '<p class="small muted">' + esc(T('फ़ाइल आपके फ़ोन/कंप्यूटर में ही बनी है; कहीं भेजी नहीं गई।', 'The file was made on your own phone or computer; it was not sent anywhere.')) + '</p>';
@@ -373,10 +411,29 @@
     document.addEventListener('as-lang', function () { fillPresets(); showInfo(); renderCheck(); });
     $('preset').addEventListener('change', function () {
       S.preset = PRESETS.filter(function (p) { return p.id === $('preset').value; })[0];
-      showInfo(); S.box = null; S.zoom = 100; $('zoom').value = 100; resetBox(); draw();
+      showInfo(); setCap(capDefault());
+      S.box = null; S.zoom = 100; $('zoom').value = 100; resetBox(); draw();
       $('result').classList.add('hidden');
       renderCheck();
     });
+    // Name and date band: ticking it changes the frame's shape, because the band takes the bottom fifth of the file.
+    // On the name-and-date page the band starts switched on for the photo options (not for signatures or ID scans).
+    function capDefault() { return !!S.preset.caption || (document.body.getAttribute('data-cap') === '1' && !!S.preset.custom); }
+    function setCap(on) {
+      if (!$('capOn')) return;
+      $('capOn').checked = on;
+      $('capFields').classList.toggle('hidden', !on);
+    }
+    if ($('capOn')) {
+      if (!$('capDate').value) $('capDate').value = window.ASCaption.todayIso();
+      $('capDate').max = window.ASCaption.todayIso();
+      $('capOn').addEventListener('change', function () {
+        setCap($('capOn').checked);
+        S.box = null; resetBox(); draw();
+        $('result').classList.add('hidden');
+      });
+      setCap(capDefault());
+    }
     // Pick a preset from the link (?p=upsc-sign) or from an in-page button (data-preset="upsc-photo").
     function pick(id) {
       if (!PRESETS.some(function (p) { return p.id === id; })) return false;
@@ -384,7 +441,7 @@
       $('preset').dispatchEvent(new Event('change'));
       return true;
     }
-    var fromLink = new URLSearchParams(location.search).get('p');
+    var fromLink = new URLSearchParams(location.search).get('p') || document.body.getAttribute('data-start');
     if (fromLink) pick(fromLink);
     Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'), function (b) {
       b.addEventListener('click', function () {

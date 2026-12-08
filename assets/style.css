@@ -69,7 +69,7 @@ p.lead { color: var(--muted); margin-top: 0; }
 .muted { color: var(--muted); }
 .small { font-size: 14px; }
 label { display: block; font-weight: 600; margin: 12px 0 4px; }
-select, input[type="number"], input[type="text"], textarea {
+select, input[type="number"], input[type="text"], input[type="date"], textarea {
   width: 100%; font: inherit; color: var(--ink); background: var(--card);
   border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px;
 }

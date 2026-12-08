@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="hi" data-lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Name and Date on Photo Online (Kerala PSC 150×200 px, 30 KB) | फोटो पर नाम और तारीख़ | Aavedan Saathi</title>
+<meta name="description" content="Print your name and the photo date at the bottom of your photo, on your own phone. Kerala PSC size from the official notification: 150×200 px, up to 30 KB, JPG. Works for any other form that asks for a photo with name and date: enter your own size and KB. फोटो के नीचे नाम और तारीख़ छापें; मुफ़्त, कोई अपलोड नहीं।">
+<meta property="og:image" content="https://shivamkole1969.github.io/aavedan-saathi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shivamkole1969.github.io/aavedan-saathi/photo-name-date/">
+<meta name="theme-color" content="#0f766e">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+</head>
+<body data-start="kpsc-photo" data-cap="1">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">आवेदन साथी<small>Aavedan Saathi</small></a>
+  <button class="langbtn" id="langbtn" type="button">English</button>
+</div></header>
+<main class="wrap">
+  <h1><span class="hi">फोटो के नीचे नाम और तारीख़ छापें</span><span class="en">Print your name and date on your photo</span><span class="kw">Photo with name and date · add name and date on photo online</span></h1>
+  <p class="lead"><span class="hi">कुछ फॉर्म ऐसी फोटो माँगते हैं जिसके नीचे उम्मीदवार का नाम और फोटो खींचने की तारीख़ छपी हो। यहाँ वह फ़ाइल आपके फ़ोन में ही बनती है, कहीं अपलोड नहीं होती। Kerala PSC का साइज़ (150×200 px, 30 KB तक) उसकी आधिकारिक अधिसूचना से लिया गया है; किसी और फॉर्म के लिए अपना साइज़ और KB डालें। मुफ़्त, कोई लॉगिन नहीं।</span><span class="en">Some forms ask for a photo with the candidate's name and the date it was taken printed at the bottom. This page makes that file on your own phone; nothing is uploaded. The Kerala PSC size (150×200 px, up to 30 KB) comes from its official notification; for any other form, enter your own size and KB. Free, no login.</span></p>
+
+  <div class="card">
+    <label for="preset"><span class="hi">1. परीक्षा और फ़ाइल चुनें</span><span class="en">1. Choose the exam and the file type</span></label>
+    <select id="preset"></select>
+    <div id="customBox" class="hidden">
+      <div class="row">
+        <div><label for="cw"><span class="hi">चौड़ाई (px)</span><span class="en">Width (px)</span></label><input id="cw" type="number" min="0" placeholder="140"></div>
+        <div><label for="ch"><span class="hi">ऊँचाई (px)</span><span class="en">Height (px)</span></label><input id="ch" type="number" min="0" placeholder="60"></div>
+      </div>
+      <div class="row">
+        <div><label for="cmin"><span class="hi">न्यूनतम KB</span><span class="en">Min KB</span></label><input id="cmin" type="number" min="0" value="10"></div>
+        <div><label for="cmax"><span class="hi">अधिकतम KB</span><span class="en">Max KB</span></label><input id="cmax" type="number" min="1" value="20"></div>
+        <div><label for="cdpi">DPI</label><input id="cdpi" type="number" min="0" placeholder="200"></div>
+      </div>
+      <p class="small muted"><span class="hi">पिक्सेल खाली छोड़ें तो सिर्फ़ KB बदला जाएगा।</span><span class="en">Leave pixels empty to change only the KB.</span></p>
+    </div>
+    <div id="info" class="small"></div>
+  </div>
+
+  <div class="card">
+    <label><span class="hi">2. फोटो चुनें या कैमरे से लें</span><span class="en">2. Choose a photo or take one</span></label>
+    <label class="filebox"><input id="file" type="file" accept="image/*"><span class="hi">📷 यहाँ टैप करके फोटो चुनें</span><span class="en">📷 Tap here to choose a photo</span></label>
+    <div id="check" class="hidden"></div>
+    <div id="editor" class="hidden">
+      <p class="small muted"><span class="hi">पीले फ्रेम को उँगली से खिसकाएँ। ज़ूम से फ्रेम छोटा-बड़ा करें।</span><span class="en">Drag the yellow frame with your finger. Use zoom to make it smaller or larger.</span></p>
+      <div class="stage"><canvas id="stage"></canvas></div>
+      <div class="row" id="zoomRow">
+        <div><label for="zoom"><span class="hi">ज़ूम</span><span class="en">Zoom</span></label><input id="zoom" type="range" min="20" max="100" value="100"></div>
+      </div>
+      <label class="small" style="font-weight:400"><input id="clean" type="checkbox"> <span class="hi">कागज़ को सफ़ेद और स्याही को गहरा करें (सिग्नेचर, अंगूठा, घोषणा के लिए)</span><span class="en">Make the paper white and the ink darker (for signature, thumb, declaration)</span></label>
+      <label class="small" style="font-weight:400;display:block;margin-top:.5rem"><input id="capOn" type="checkbox"> <span class="hi">फोटो के नीचे नाम और तारीख़ छापें (जिस फॉर्म में माँगा हो, जैसे Kerala PSC)</span><span class="en">Print the name and date at the bottom of the photo (for forms that ask for it, such as Kerala PSC)</span></label>
+      <div id="capFields" class="hidden">
+        <div class="row">
+          <div><label for="capName"><span class="hi">नाम (जैसा फॉर्म में है)</span><span class="en">Name (as in your form)</span></label><input id="capName" type="text" maxlength="40" autocomplete="off" autocapitalize="characters"></div>
+        </div>
+        <div class="row">
+          <div><label for="capDate"><span class="hi">फोटो खींचने की तारीख़</span><span class="en">Date the photo was taken</span></label><input id="capDate" type="date"></div>
+          <div><label for="capSep"><span class="hi">तारीख़ कैसे लिखें</span><span class="en">Date style</span></label><select id="capSep"><option value="-">DD-MM-YYYY</option><option value="/">DD/MM/YYYY</option><option value=".">DD.MM.YYYY</option></select></div>
+        </div>
+        <p class="small muted"><span class="hi">नाम और तारीख़ फ़ाइल के निचले पाँचवें हिस्से में सफ़ेद पट्टी पर काले अक्षरों में छपते हैं; फोटो उसके ऊपर रहती है। फ़ाइल के पिक्सेल और KB वही रहते हैं जो ऊपर चुने हैं। तारीख़ वही लिखें जिस दिन फोटो सच में खींची गई।</span><span class="en">The name and date are printed in black on a white band in the bottom fifth of the file; the photo sits above it. The file keeps the pixels and KB chosen above. Use the date the photo was really taken.</span></p>
+      </div>
+      <div class="btns">
+        <button class="btn secondary" id="rotate" type="button"><span class="hi">↻ घुमाएँ</span><span class="en">↻ Rotate</span></button>
+        <button class="btn" id="makeBtn" type="button" data-hi="फ़ाइल बनाएँ" data-en="Make the file">फ़ाइल बनाएँ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="result" class="card result hidden"></div>
+
+  <div class="card">
+    <h2><span class="hi">Kerala PSC की अधिसूचना क्या कहती है</span><span class="en">What the Kerala PSC notification says</span></h2>
+    <ul class="steps">
+      <li><span class="hi">साइज़: फोटो 200 पिक्सेल ऊँची और 150 पिक्सेल चौड़ी, 30 KB से ज़्यादा नहीं, JPG में।</span><span class="en">Size: the photo is 200 pixels high and 150 pixels wide, not over 30 KB, in JPG.</span></li>
+      <li><span class="hi">नाम और तारीख़: उम्मीदवार का नाम और फोटो खींचने की तारीख़ नीचे छपी हो।</span><span class="en">Name and date: the candidate's name and the date the photo was taken are printed at the bottom.</span></li>
+      <li><span class="hi">कितनी पुरानी: नई प्रोफ़ाइल बनाने वालों की फोटो 6 महीने के अंदर की हो। एक बार सही अपलोड हुई फोटो अपलोड की तारीख़ से 10 साल मान्य रहती है।</span><span class="en">How recent: for a new profile the photo must be taken within the last 6 months. A photo that was uploaded correctly stays valid for 10 years from the upload date.</span></li>
+      <li><span class="hi">कैसी दिखे: चेहरा और कंधे साफ़, बैकग्राउंड सफ़ेद या हल्का, आँखें खुली; टोपी या चश्मा नहीं (धार्मिक कारण छोड़कर)।</span><span class="en">How it should look: face and shoulders clear, white or light background, eyes open; no cap or goggles (except for religious custom).</span></li>
+    </ul>
+    <p class="small"><span class="hi">स्रोत (8 दिसंबर 2026 को पढ़े):</span><span class="en">Sources (read on 8 Dec 2026):</span> <a href="https://www.keralapsc.gov.in/sites/default/files/2026-09/dept-divisional-accountant-sep-2026.pdf" rel="noopener" target="_blank">Notification No. DE 3-1/2/2026-KPSC (24.09.2026)</a> <span class="hi">(पिक्सेल, KB, नाम और तारीख़)</span><span class="en">(pixels, KB, name and date)</span> · <a href="https://keralapsc.gov.in/sites/default/files/2026-01/noti-880-25.pdf" rel="noopener" target="_blank">Category No. 880/2025 (Gazette 31.12.2025)</a> <span class="hi">(6 महीने, नाम और तारीख़, 10 साल)</span><span class="en">(6 months, name and date, 10 years)</span>. <span class="hi">अपनी पोस्ट की अधिसूचना और प्रोफ़ाइल के अपलोड पेज से एक बार मिला लें; नियम बदल सकते हैं।</span><span class="en">Match it once against the notification for your own post and the upload page in your profile; rules can change.</span></p>
+  </div>
+
+  <div class="card">
+    <h2><span class="hi">कैसे बनाएँ</span><span class="en">How to make it</span></h2>
+    <ol class="steps">
+      <li><span class="hi">ऊपर फोटो चुनें। पीले फ्रेम में चेहरा और कंधे रखें।</span><span class="en">Choose your photo above. Put your face and shoulders inside the yellow frame.</span></li>
+      <li><span class="hi">नाम वैसे ही लिखें जैसा फॉर्म में है, और वह तारीख़ चुनें जिस दिन फोटो खींची गई।</span><span class="en">Type your name as it is in the form, and pick the date the photo was taken.</span></li>
+      <li><span class="hi">"फ़ाइल बनाएँ" दबाएँ। नाम और तारीख़ फ़ाइल के निचले पाँचवें हिस्से में सफ़ेद पट्टी पर काले अक्षरों में छपते हैं।</span><span class="en">Press "Make the file". The name and date are printed in black on a white band in the bottom fifth of the file.</span></li>
+      <li><span class="hi">नीचे दिखी जाँच (JPG, KB, पिक्सेल) देखें, फ़ाइल डाउनलोड करें और अपलोड से पहले खोलकर नाम पढ़ लें।</span><span class="en">Read the check shown below (JPG, KB, pixels), download the file, and open it once to read the name before you upload.</span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2><span class="hi">आम सवाल</span><span class="en">Common questions</span></h2>
+    <p><b><span class="hi">मेरा फॉर्म Kerala PSC का नहीं है। क्या यह चलेगा?</span><span class="en">My form is not Kerala PSC. Will this work?</span></b><br><span class="hi">हाँ। ऊपर "अपना साइज़ और KB डालें" चुनें और वही पिक्सेल और KB लिखें जो आपकी अधिसूचना में हैं। लोग इसे TNPSC, APPSC, NEET और UPSC के लिए भी खोजते हैं; उन अधिसूचनाओं के साइज़ हमने इस पेज के लिए नहीं पढ़े हैं, इसलिए यहाँ उनका कोई साइज़ नहीं लिखा। अपनी अधिसूचना से ही लें।</span><span class="en">Yes. Pick "Enter your own size and KB" above and type the pixels and KB from your own notice. People also look for this for TNPSC, APPSC, NEET and UPSC; we have not read those notices for this page, so no size for them is given here. Take it from your own notice.</span></p>
+    <p><b><span class="hi">नाम लंबा है तो?</span><span class="en">What if my name is long?</span></b><br><span class="hi">लंबा नाम दो पंक्तियों में छपता है ताकि अक्षर पढ़े जा सकें। फिर भी अक्षर बहुत छोटे रहें तो पेज लाल रंग में बता देता है।</span><span class="en">A long name is printed on two lines so the letters stay readable. If the letters are still very small, the page says so in red.</span></p>
+    <p><b><span class="hi">तारीख़ कौन सी लिखूँ?</span><span class="en">Which date do I use?</span></b><br><span class="hi">जिस दिन फोटो सच में खींची गई। आज के बाद की तारीख़ यह पेज नहीं लेता। गलत तारीख़ वाली फोटो आपकी अपनी ज़िम्मेदारी है।</span><span class="en">The day the photo was really taken. The page does not accept a date later than today. A photo with a wrong date is your own responsibility.</span></p>
+    <p><b><span class="hi">क्या मेरी फोटो कहीं भेजी जाती है?</span><span class="en">Is my photo sent anywhere?</span></b><br><span class="hi">नहीं। फ़ाइल आपके फ़ोन या कंप्यूटर के ब्राउज़र में ही बनती है।</span><span class="en">No. The file is made inside the browser on your own phone or computer.</span></p>
+    <p class="small"><span class="hi">हस्ताक्षर, अंगूठे का निशान या दूसरी परीक्षाओं के साइज़ चाहिए? <a href="../photo-signature-resize/">फोटो और सिग्नेचर साइज़</a> देखें।</span><span class="en">Need a signature, thumb impression or sizes for other exams? See <a href="../photo-signature-resize/">Photo and signature size</a>.</span></p>
+  </div>
+</main>
+<footer class="wrap">
+  <p><b>यह सरकारी वेबसाइट नहीं है / This is not a government website.</b> <span class="hi">अपनी आधिकारिक अधिसूचना ज़रूर देखें। नियम हर भर्ती में बदल सकते हैं।</span><span class="en">Always check your official notification. Rules can change with each recruitment.</span></p>
+  <p><a href="../"><span class="hi">सभी टूल</span><span class="en">All tools</span></a> · <a href="../photo-signature-resize/"><span class="hi">फोटो और सिग्नेचर साइज़</span><span class="en">Photo and signature size</span></a> · <a href="../pdf-compressor/"><span class="hi">PDF साइज़ कम करें</span><span class="en">Make a PDF smaller</span></a> · <a href="../typing-test/"><span class="hi">टाइपिंग टेस्ट</span><span class="en">Typing test</span></a> · <a href="../krutidev-unicode-converter/"><span class="hi">कृतिदेव ↔ यूनिकोड</span><span class="en">Krutidev ↔ Unicode</span></a></p>
+</footer>
+<script src="../assets/presets.js"></script>
+<script src="../assets/uploadcheck.js"></script>
+<script src="../assets/caption.js"></script>
+<script src="../assets/resize.js"></script>
+</body>
+</html>

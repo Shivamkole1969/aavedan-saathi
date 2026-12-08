@@ -1,5 +1,5 @@
 // Upload presets. Every number comes from the official notice named in `sources` (re-checked 19 Nov 2026; first checked 12 Nov 2026; DSSSB added 30 Nov 2026;
-// UPSC links moved to upsc.gov.in/uploads/ and NDA/CDS 2027 notices added 2 Dec 2026). tools/check_links.sh checks every source link.
+// UPSC links moved to upsc.gov.in/uploads/ and NDA/CDS 2027 notices added 2 Dec 2026; Kerala PSC added 8 Dec 2026). tools/check_links.sh checks every source link.
 // Add a preset only after reading its official PDF; never from a blog.
 (function () {
   var IBPS_SBI = [
@@ -37,6 +37,14 @@
     en: 'The scanned JPG of your photo ID for a new registration on OARS. All details and the photo on the card must be clear; do not upload a blurred file. If you give your Aadhaar number, no ID scan is needed (item 3). DSSSB\'s photo and signature sizes are not in this advertisement; check them on the OARS portal itself.'
   };
   var DSSSB_DATE = { hi: '30 नवंबर 2026', en: '30 Nov 2026' };
+  // Kerala PSC: both documents read on 8 Dec 2026. The pixel and KB limit is written out in the departmental-test notification;
+  // the category notification repeats the name/date and six-month rules and points to the General Conditions for the rest.
+  var G_KPSC = { hi: 'Kerala PSC (वन टाइम रजिस्ट्रेशन प्रोफ़ाइल)', en: 'Kerala PSC (One Time Registration profile)' };
+  var KPSC = [
+    { t: 'Kerala PSC Notification No. DE 3-1/2/2026-KPSC (24.09.2026), photograph paragraph: 200 px high, 150 px wide, not over 30 KB, JPG; name and date at the bottom', url: 'https://www.keralapsc.gov.in/sites/default/files/2026-09/dept-divisional-accountant-sep-2026.pdf' },
+    { t: 'Kerala PSC Category No. 880/2025 (Gazette 31.12.2025): photo taken within 6 months for a new profile; name and date printed legibly at the bottom portion', url: 'https://keralapsc.gov.in/sites/default/files/2026-01/noti-880-25.pdf' }
+  ];
+  var KPSC_DATE = { hi: '8 दिसंबर 2026', en: '8 Dec 2026' };
   var G_OWN = { hi: 'अपना साइज़', en: 'Your own size' };
   var SSC_PHOTO = {
     hi: 'SSC में फोटो अपलोड नहीं होती: फॉर्म भरते समय वेबकैम या mySSC ऐप से लाइव फोटो ली जाती है (CGL 2026, पैरा 9.4-9.5)। अच्छी रोशनी, सादा बैकग्राउंड; पैरा 9.5(v): टोपी, मास्क या चश्मा नहीं।',
@@ -75,6 +83,9 @@
       minW: 200, minH: 300, minKB: 15, maxKB: 60, clean: false, sources: DSSSB, checked: DSSSB_DATE, notes: DSSSB_NOTE },
     { id: 'dsssb-id-passport', group: G_DSSSB, label: { hi: 'पहचान पत्र (पासपोर्ट): 15-60 KB, कम से कम 450×350 px', en: 'ID proof (Passport): 15-60 KB, at least 450×350 px' },
       minW: 450, minH: 350, minKB: 15, maxKB: 60, clean: false, sources: DSSSB, checked: DSSSB_DATE, notes: DSSSB_NOTE },
+    { id: 'kpsc-photo', group: G_KPSC, caption: true, label: { hi: 'फोटो (नीचे नाम और तारीख़): 150×200 px, 30 KB तक', en: 'Photo (name and date at the bottom): 150×200 px, up to 30 KB' },
+      w: 150, h: 200, minKB: 0, maxKB: 30, clean: false, sources: KPSC, checked: KPSC_DATE,
+      notes: { hi: 'नोटिफ़िकेशन के शब्द: फोटो 200 पिक्सेल ऊँची, 150 पिक्सेल चौड़ी, 30 KB से ज़्यादा नहीं, JPG; उम्मीदवार का नाम और फोटो खींचने की तारीख़ नीचे छपी हो। नई प्रोफ़ाइल के लिए फोटो 6 महीने के अंदर की हो; बिना टोपी या चश्मे के (धार्मिक कारण छोड़कर), चेहरा और कंधे साफ़, बैकग्राउंड सफ़ेद या हल्का। नीचे "नाम और तारीख़" वाला विकल्प चालू है: नाम और तारीख़ भरें, वे फ़ाइल के निचले हिस्से में सफ़ेद पट्टी पर छपेंगे।', en: 'In the notification\'s words: the photo is 200 pixels high and 150 pixels wide, not over 30 KB, in JPG, with the candidate\'s name and the date the photo was taken printed at the bottom. For a new profile the photo must be taken within the last 6 months; no cap or goggles (except for religious custom), face and shoulders clear, white or light background. The "name and date" option below is switched on: type the name and the date, and they are printed on a white band in the bottom part of the file.' } },
     { id: 'custom', group: G_OWN, label: { hi: 'अपना साइज़ और KB डालें', en: 'Enter your own size and KB' }, custom: true, clean: false, sources: [] }
   ];
   window.AS_DECL = 'I, ________ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.';
