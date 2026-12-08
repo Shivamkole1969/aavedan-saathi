@@ -45,7 +45,7 @@
     $('customBox').classList.toggle('hidden', !p.custom);
     var html = '';
     if (!p.custom) {
-      html += '<p><b>' + esc(L(p.label)) + '</b>' + (p.dpi ? ' · ' + p.dpi + ' DPI' : '') + '</p>';
+      html += '<p><b>' + esc(L(p.label)) + '</b>' + (p.dpiMin ? ' · ' + p.dpiMin + '-' + p.dpiMax + ' DPI' : p.dpi ? ' · ' + p.dpi + ' DPI' : '') + '</p>';
       if (p.notes) html += '<p>' + esc(L(p.notes)) + '</p>';
       if (p.extra) html += '<p class="note">' + esc(L(p.extra)) + '</p>';
       if (p.decl) html += '<p class="small"><b>' + esc(T('घोषणा का पाठ (अपने हाथ से अंग्रेज़ी में लिखें):', 'Declaration text (write it by hand in English):')) + '</b><br>' + esc(window.AS_DECL) + '</p>' +
@@ -135,6 +135,11 @@
         : T('पिक्सेल ' + got + ' हैं, नियम ' + p.w + '×' + p.h + ' px माँगता है।', 'Pixels are ' + got + '; the rule asks for ' + p.w + '×' + p.h + ' px.');
     }
     if (it.id === 'dpi') {
+      if (it.range) {
+        var rg = p.dpiMin + '-' + p.dpiMax;
+        if (it.status === 'ok') return T('DPI ' + it.dpi + ' है, ' + rg + ' की सीमा के अंदर।', 'DPI is ' + it.dpi + ', inside the ' + rg + ' range.');
+        if (it.status === 'bad') return T('DPI ' + it.dpi + ' है, नियम ' + rg + ' DPI माँगता है।', 'DPI is ' + it.dpi + '; the rule asks for ' + rg + ' DPI.');
+      }
       if (it.status === 'ok') return T('DPI ' + it.dpi + ' है।', 'DPI is ' + it.dpi + '.');
       if (it.status === 'bad') return T('DPI ' + it.dpi + ' है, नियम ' + p.dpi + ' DPI माँगता है।', 'DPI is ' + it.dpi + '; the rule asks for ' + p.dpi + ' DPI.');
       return T('फ़ाइल में DPI ऐसी जगह नहीं लिखा जिसे हम पढ़ सकें। "फ़ाइल बनाएँ" से बनी फ़ाइल में ' + p.dpi + ' DPI लिखा जाता है।', 'The file does not store its DPI in a way we can read. A file from "Make the file" has ' + p.dpi + ' DPI written in it.');

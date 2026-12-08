@@ -1,5 +1,5 @@
 // Upload presets. Every number comes from the official notice named in `sources` (re-checked 19 Nov 2026; first checked 12 Nov 2026; DSSSB added 30 Nov 2026;
-// UPSC links moved to upsc.gov.in/uploads/ and NDA/CDS 2027 notices added 2 Dec 2026; Kerala PSC added 8 Dec 2026). tools/check_links.sh checks every source link.
+// UPSC links moved to upsc.gov.in/uploads/ and NDA/CDS 2027 notices added 2 Dec 2026; Kerala PSC and India Post GDS added 8 Dec 2026). tools/check_links.sh checks every source link.
 // Add a preset only after reading its official PDF; never from a blog.
 (function () {
   var IBPS_SBI = [
@@ -45,6 +45,14 @@
     { t: 'Kerala PSC Category No. 880/2025 (Gazette 31.12.2025): photo taken within 6 months for a new profile; name and date printed legibly at the bottom portion', url: 'https://keralapsc.gov.in/sites/default/files/2026-01/noti-880-25.pdf' }
   ];
   var KPSC_DATE = { hi: '8 दिसंबर 2026', en: '8 Dec 2026' };
+  // India Post GDS: both documents read on 8 Dec 2026. The Annexure calls the pixel sizes "recommended"; the user manual gives a
+  // tighter signature maximum (50 KB, the Annexure says 100 KB), so the signature option stays at 20-50 KB, which fits both.
+  var G_GDS = { hi: 'India Post GDS (ऑनलाइन एंगेजमेंट) · Schedule-II, जुलाई 2026', en: 'India Post GDS (Online Engagement) · Schedule-II, July 2026' };
+  var GDS = [
+    { t: 'India Post, GDS Online Engagement Notification, Schedule-II, July 2026, Annexure-II, item 5 (uploading of photograph and signature)', url: 'https://indiapost.gov.in/gdsonlineengagement/pdf/Annexure-II.pdf' },
+    { t: 'India Post, User Manual for the Online GDS Engagement Portal (APT 2.0), step 19, p. 19', url: 'https://www.indiapost.gov.in/gdsonlineengagement/pdf/user-manual.pdf' }
+  ];
+  var GDS_DATE = { hi: '8 दिसंबर 2026', en: '8 Dec 2026' };
   var G_OWN = { hi: 'अपना साइज़', en: 'Your own size' };
   var SSC_PHOTO = {
     hi: 'SSC में फोटो अपलोड नहीं होती: फॉर्म भरते समय वेबकैम या mySSC ऐप से लाइव फोटो ली जाती है (CGL 2026, पैरा 9.4-9.5)। अच्छी रोशनी, सादा बैकग्राउंड; पैरा 9.5(v): टोपी, मास्क या चश्मा नहीं।',
@@ -83,6 +91,12 @@
       minW: 200, minH: 300, minKB: 15, maxKB: 60, clean: false, sources: DSSSB, checked: DSSSB_DATE, notes: DSSSB_NOTE },
     { id: 'dsssb-id-passport', group: G_DSSSB, label: { hi: 'पहचान पत्र (पासपोर्ट): 15-60 KB, कम से कम 450×350 px', en: 'ID proof (Passport): 15-60 KB, at least 450×350 px' },
       minW: 450, minH: 350, minKB: 15, maxKB: 60, clean: false, sources: DSSSB, checked: DSSSB_DATE, notes: DSSSB_NOTE },
+    { id: 'gds-photo', group: G_GDS, label: { hi: 'फोटो: 320×400 px (सुझाया साइज़), 30-100 KB', en: 'Photo: 320×400 px (recommended size), 30-100 KB' },
+      w: 320, h: 400, dpi: 96, dpiMin: 72, dpiMax: 150, minKB: 30, maxKB: 100, clean: false, sources: GDS, checked: GDS_DATE,
+      notes: { hi: 'Annexure-II के शब्द: JPG/JPEG, 30 से 100 KB, सुझाया साइज़ 320×400 पिक्सेल (चौड़ाई:ऊँचाई 4:5), DPI 72 से 150। बैकग्राउंड सादा सफ़ेद या हल्का; चेहरा फोटो का 70-80% हो, छाया या लाल आँख न हो; स्कैन की हुई फोटो या सेल्फ़ी न डालें। धुंधली फोटो पर आवेदन रद्द हो सकता है। यहाँ बनी फ़ाइल में 96 DPI लिखा जाता है। यह Schedule-II, जुलाई 2026 का नियम है; नए शेड्यूल की अधिसूचना आने पर उससे मिला लें।', en: 'In Annexure-II\'s words: JPG/JPEG, 30 to 100 KB, recommended 320×400 pixels (width:height 4:5), DPI 72 to 150. Plain white or light background; the face fills 70-80% of the photo with no shadows or red-eye; do not upload a scanned photo or a selfie. A blurred photo can get the application rejected. A file made here has 96 DPI written in it. This is the Schedule-II, July 2026 rule; match it against the notification of the next schedule when it comes out.' } },
+    { id: 'gds-sign', group: G_GDS, label: { hi: 'हस्ताक्षर: 300×120 px (सुझाया साइज़), 20-50 KB', en: 'Signature: 300×120 px (recommended size), 20-50 KB' },
+      w: 300, h: 120, dpi: 96, dpiMin: 72, dpiMax: 150, minKB: 20, maxKB: 50, clean: true, sources: GDS, checked: GDS_DATE,
+      notes: { hi: 'Annexure-II: सफ़ेद कागज़ पर काले या नीले पेन से किया हस्ताक्षर, JPG/JPEG, 20 से 100 KB, सुझाया साइज़ 300×120 पिक्सेल (5:2), DPI 72 से 150; हस्ताक्षर फ्रेम का 70-80% हो, टाइप किया हुआ नाम नहीं। पोर्टल की यूज़र मैनुअल में हस्ताक्षर की अधिकतम सीमा 50 KB लिखी है, इसलिए यहाँ फ़ाइल 20-50 KB की बनती है, जो दोनों में आती है। धुंधले या बहुत छोटे हस्ताक्षर पर आवेदन रद्द हो सकता है।', en: 'Annexure-II: your signature on white paper with a black or blue pen, JPG/JPEG, 20 to 100 KB, recommended 300×120 pixels (5:2), DPI 72 to 150; the signature fills 70-80% of the frame, and a typed name is not accepted. The portal\'s user manual gives 50 KB as the signature maximum, so the file made here is 20-50 KB, which fits both. A blurred or very small signature can get the application rejected.' } },
     { id: 'kpsc-photo', group: G_KPSC, caption: true, label: { hi: 'फोटो (नीचे नाम और तारीख़): 150×200 px, 30 KB तक', en: 'Photo (name and date at the bottom): 150×200 px, up to 30 KB' },
       w: 150, h: 200, minKB: 0, maxKB: 30, clean: false, sources: KPSC, checked: KPSC_DATE,
       notes: { hi: 'नोटिफ़िकेशन के शब्द: फोटो 200 पिक्सेल ऊँची, 150 पिक्सेल चौड़ी, 30 KB से ज़्यादा नहीं, JPG; उम्मीदवार का नाम और फोटो खींचने की तारीख़ नीचे छपी हो। नई प्रोफ़ाइल के लिए फोटो 6 महीने के अंदर की हो; बिना टोपी या चश्मे के (धार्मिक कारण छोड़कर), चेहरा और कंधे साफ़, बैकग्राउंड सफ़ेद या हल्का। नीचे "नाम और तारीख़" वाला विकल्प चालू है: नाम और तारीख़ भरें, वे फ़ाइल के निचले हिस्से में सफ़ेद पट्टी पर छपेंगे।', en: 'In the notification\'s words: the photo is 200 pixels high and 150 pixels wide, not over 30 KB, in JPG, with the candidate\'s name and the date the photo was taken printed at the bottom. For a new profile the photo must be taken within the last 6 months; no cap or goggles (except for religious custom), face and shoulders clear, white or light background. The "name and date" option below is switched on: type the name and the date, and they are printed on a white band in the bottom part of the file.' } },

@@ -25,7 +25,8 @@
   }
 
   // f: { head: Uint8Array (first 64+ bytes), bytes: file size, w, h }
-  // p: { minKB, maxKB, w?, h?, dpi?, approx?, minW?, minH? }
+  // p: { minKB, maxKB, w?, h?, dpi?, dpiMin?, dpiMax?, approx?, minW?, minH? }
+  // dpi alone = the file must store exactly that DPI; with dpiMin and dpiMax any DPI in that range passes.
   // Returns { items: [{ id, status: 'ok'|'bad'|'edge'|'unknown', ... }], allOk }
   // KB as in resize.js: the minimum counts 1 KB = 1024 bytes and the maximum 1 KB = 1000 bytes, so a file that
   // passes here passes either way a portal counts. A file between the two readings is 'edge'.
@@ -54,7 +55,9 @@
 
     if (p.dpi) {
       var d = jfifDpi(f.head);
-      items.push({ id: 'dpi', status: !d ? 'unknown' : (d.x === p.dpi && d.y === p.dpi ? 'ok' : 'bad'), dpi: d ? d.x : null });
+      var range = !!(p.dpiMin && p.dpiMax);
+      var fine = d && (range ? d.x >= p.dpiMin && d.x <= p.dpiMax && d.y >= p.dpiMin && d.y <= p.dpiMax : d.x === p.dpi && d.y === p.dpi);
+      items.push({ id: 'dpi', status: !d ? 'unknown' : (fine ? 'ok' : 'bad'), dpi: d ? d.x : null, range: range });
     }
 
     return { items: items, allOk: items.every(function (it) { return it.status === 'ok'; }) };
