@@ -50,11 +50,12 @@
       if (p.extra) html += '<p class="note">' + esc(L(p.extra)) + '</p>';
       if (p.decl) html += '<p class="small"><b>' + esc(T('घोषणा का पाठ (अपने हाथ से अंग्रेज़ी में लिखें):', 'Declaration text (write it by hand in English):')) + '</b><br>' + esc(window.AS_DECL) + '</p>' +
         '<p class="small muted">' + esc(T('SBI (PO 2026-27 और क्लर्क 2026) में नाम के बाद जन्मतिथि और अंत में ऐसा वाक्य भी है: "The signature, photograph and left-hand thumb impression is of mine." सही शब्द अपनी अधिसूचना से ही लिखें।', 'SBI (PO 2026-27 and Clerk 2026) adds your date of birth after the name and ends with a line like: "The signature, photograph and left-hand thumb impression is of mine." Copy the exact words from your own notice.')) + '</p>';
-      html += '<p class="small muted">' + esc(T('अगर सबसे अच्छी क्वालिटी पर भी फ़ाइल न्यूनतम KB से छोटी रहे, तो हम फ़ाइल में एक खाली टिप्पणी-भाग जोड़ते हैं; पिक्सेल और तस्वीर नहीं बदलते।', 'If the file is still under the minimum KB at top quality, we add a blank comment block inside the file; the pixels and the picture do not change.')) + '</p>';
       var when = p.checked || { hi: '19 नवंबर 2026', en: '19 Nov 2026' };
-      html += '<div class="src">' + esc(T('स्रोत (आधिकारिक अधिसूचना, ' + when.hi + ' को जाँची):', 'Source (official notice, checked ' + when.en + '):')) + '<ul>';
+      // Sources fold into one line so the photo picker stays near the top on a phone; one tap opens the list.
+      html += '<details class="src"><summary>' + esc(T('स्रोत: आधिकारिक अधिसूचना, ' + when.hi + ' को जाँची (देखने के लिए टैप करें)', 'Source: official notice, checked ' + when.en + ' (tap to see)')) + '</summary><ul>';
       p.sources.forEach(function (s) { html += '<li><a href="' + s.url + '" rel="noopener" target="_blank">' + esc(s.t) + '</a></li>'; });
-      html += '</ul>' + esc(T('नई भर्ती में नियम बदल सकते हैं। अपलोड से पहले अपनी अधिसूचना से मिलान करें।', 'Rules can change with each new recruitment. Match against your own notice before uploading.')) + '</div>';
+      html += '</ul>' + '<p class="small muted">' + esc(T('अगर सबसे अच्छी क्वालिटी पर भी फ़ाइल न्यूनतम KB से छोटी रहे, तो हम फ़ाइल में एक खाली टिप्पणी-भाग जोड़ते हैं; पिक्सेल और तस्वीर नहीं बदलते।', 'If the file is still under the minimum KB at top quality, we add a blank comment block inside the file; the pixels and the picture do not change.')) + '</p>' + '</details>';
+      html += '<p class="small muted">' + esc(T('नई भर्ती में नियम बदल सकते हैं। अपलोड से पहले अपनी अधिसूचना से मिलान करें।', 'Rules can change with each new recruitment. Match against your own notice before uploading.')) + '</p>';
       $('clean').checked = !!p.clean;
     }
     box.innerHTML = html;
