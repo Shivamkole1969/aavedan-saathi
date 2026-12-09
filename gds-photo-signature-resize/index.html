@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="hi" data-lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Post GDS Photo Resize 30-100 KB (320×400) and Signature Resize 20-50 KB (300×120) | आवेदन साथी</title>
+<meta name="description" content="Make your India Post GDS photo (320×400 px, 30-100 KB) and signature (300×120 px, 20-50 KB) on your phone, with a DPI between 72 and 150 written in the file. Sizes from Annexure-II of the GDS Online Engagement Notification (Schedule-II, July 2026) and the portal user manual. Free, nothing is uploaded. GDS फोटो और हस्ताक्षर सही साइज़ में।">
+<meta property="og:image" content="https://shivamkole1969.github.io/aavedan-saathi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shivamkole1969.github.io/aavedan-saathi/gds-photo-signature-resize/">
+<meta name="theme-color" content="#0f766e">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+</head>
+<body data-start="gds-photo">
+<!-- Built by tools/build_exam_pages.js from assets/presets.js. Do not edit by hand: change the presets or the tool and run the builder. -->
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">आवेदन साथी<small>Aavedan Saathi</small></a>
+  <button class="langbtn" id="langbtn" type="button">English</button>
+</div></header>
+<main class="wrap">
+  <h1><span class="hi">India Post GDS फोटो और हस्ताक्षर सही साइज़ में</span><span class="en">India Post GDS photo and signature in the right size</span><span class="kw">GDS photo resize 30 kb · GDS signature resize · photo signature resize for GDS post office</span></h1>
+  <p class="lead"><span class="hi">ग्रामीण डाक सेवक (GDS) के ऑनलाइन फॉर्म में फोटो और हस्ताक्षर JPG में लगते हैं। नीचे के पिक्सेल, KB और DPI India Post के Annexure-II और पोर्टल की यूज़र मैनुअल से लिए गए हैं, और फ़ाइल आपके फ़ोन में ही बनती है। मुफ़्त, कोई लॉगिन नहीं।</span><span class="en">The Gramin Dak Sevak (GDS) online form takes your photo and signature as JPG files. The pixels, KB and DPI below come from India Post's Annexure-II and the portal's user manual, and the file is made on your own phone. Free, no login.</span></p>
+
+  <div class="card">
+    <h2><span class="hi">India Post GDS के साइज़ एक नज़र में</span><span class="en">India Post GDS sizes at a glance</span></h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th><span class="hi">फ़ाइल</span><span class="en">File</span></th><th><span class="hi">पिक्सेल</span><span class="en">Pixels</span></th><th>KB</th><th>DPI</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><b><span class="hi">फोटो</span><span class="en">Photo</span></b></td><td>320×400 px</td><td>30-100 KB</td><td>72-150</td><td><button class="btn secondary" type="button" data-preset="gds-photo"><span class="hi">यह बनाएँ</span><span class="en">Make this</span></button></td></tr>
+        <tr><td><b><span class="hi">हस्ताक्षर</span><span class="en">Signature</span></b></td><td>300×120 px</td><td>20-50 KB</td><td>72-150</td><td><button class="btn secondary" type="button" data-preset="gds-sign"><span class="hi">यह बनाएँ</span><span class="en">Make this</span></button></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted"><span class="hi">&quot;यह बनाएँ&quot; दबाने पर नीचे वही विकल्प चुन लिया जाता है। फिर अपनी फोटो चुनें और &quot;फ़ाइल बनाएँ&quot; दबाएँ।</span><span class="en">&quot;Make this&quot; picks that option below. Then choose your photo and press &quot;Make the file&quot;.</span></p>
+  </div>
+
+  <div class="card">
+    <label for="preset"><span class="hi">1. परीक्षा और फ़ाइल चुनें</span><span class="en">1. Choose the exam and the file type</span></label>
+    <select id="preset"></select>
+    <div id="customBox" class="hidden">
+      <div class="row">
+        <div><label for="cw"><span class="hi">चौड़ाई (px)</span><span class="en">Width (px)</span></label><input id="cw" type="number" min="0" placeholder="140"></div>
+        <div><label for="ch"><span class="hi">ऊँचाई (px)</span><span class="en">Height (px)</span></label><input id="ch" type="number" min="0" placeholder="60"></div>
+      </div>
+      <div class="row">
+        <div><label for="cmin"><span class="hi">न्यूनतम KB</span><span class="en">Min KB</span></label><input id="cmin" type="number" min="0" value="10"></div>
+        <div><label for="cmax"><span class="hi">अधिकतम KB</span><span class="en">Max KB</span></label><input id="cmax" type="number" min="1" value="20"></div>
+        <div><label for="cdpi">DPI</label><input id="cdpi" type="number" min="0" placeholder="200"></div>
+      </div>
+      <p class="small muted"><span class="hi">पिक्सेल खाली छोड़ें तो सिर्फ़ KB बदला जाएगा।</span><span class="en">Leave pixels empty to change only the KB.</span></p>
+    </div>
+    <div id="info" class="small"></div>
+  </div>
+
+  <div class="card">
+    <label><span class="hi">2. फोटो चुनें या कैमरे से लें</span><span class="en">2. Choose a photo or take one</span></label>
+    <label class="filebox"><input id="file" type="file" accept="image/*"><span class="hi">📷 यहाँ टैप करके फोटो चुनें</span><span class="en">📷 Tap here to choose a photo</span></label>
+    <div id="check" class="hidden"></div>
+    <div id="editor" class="hidden">
+      <p class="small muted"><span class="hi">पीले फ्रेम को उँगली से खिसकाएँ। ज़ूम से फ्रेम छोटा-बड़ा करें।</span><span class="en">Drag the yellow frame with your finger. Use zoom to make it smaller or larger.</span></p>
+      <div class="stage"><canvas id="stage"></canvas></div>
+      <div class="row" id="zoomRow">
+        <div><label for="zoom"><span class="hi">ज़ूम</span><span class="en">Zoom</span></label><input id="zoom" type="range" min="20" max="100" value="100"></div>
+      </div>
+      <label class="small" style="font-weight:400"><input id="clean" type="checkbox"> <span class="hi">कागज़ को सफ़ेद और स्याही को गहरा करें (सिग्नेचर, अंगूठा, घोषणा के लिए)</span><span class="en">Make the paper white and the ink darker (for signature, thumb, declaration)</span></label>
+      <label class="small" style="font-weight:400;display:block;margin-top:.5rem"><input id="capOn" type="checkbox"> <span class="hi">फोटो के नीचे नाम और तारीख़ छापें (जिस फॉर्म में माँगा हो, जैसे Kerala PSC)</span><span class="en">Print the name and date at the bottom of the photo (for forms that ask for it, such as Kerala PSC)</span></label>
+      <div id="capFields" class="hidden">
+        <div class="row">
+          <div><label for="capName"><span class="hi">नाम (जैसा फॉर्म में है)</span><span class="en">Name (as in your form)</span></label><input id="capName" type="text" maxlength="40" autocomplete="off" autocapitalize="characters"></div>
+        </div>
+        <div class="row">
+          <div><label for="capDate"><span class="hi">फोटो खींचने की तारीख़</span><span class="en">Date the photo was taken</span></label><input id="capDate" type="date"></div>
+          <div><label for="capSep"><span class="hi">तारीख़ कैसे लिखें</span><span class="en">Date style</span></label><select id="capSep"><option value="-">DD-MM-YYYY</option><option value="/">DD/MM/YYYY</option><option value=".">DD.MM.YYYY</option></select></div>
+        </div>
+        <p class="small muted"><span class="hi">नाम और तारीख़ फ़ाइल के निचले पाँचवें हिस्से में सफ़ेद पट्टी पर काले अक्षरों में छपते हैं; फोटो उसके ऊपर रहती है। फ़ाइल के पिक्सेल और KB वही रहते हैं जो ऊपर चुने हैं। तारीख़ वही लिखें जिस दिन फोटो सच में खींची गई।</span><span class="en">The name and date are printed in black on a white band in the bottom fifth of the file; the photo sits above it. The file keeps the pixels and KB chosen above. Use the date the photo was really taken.</span></p>
+      </div>
+      <div class="btns">
+        <button class="btn secondary" id="rotate" type="button"><span class="hi">↻ घुमाएँ</span><span class="en">↻ Rotate</span></button>
+        <button class="btn" id="makeBtn" type="button" data-hi="फ़ाइल बनाएँ" data-en="Make the file">फ़ाइल बनाएँ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="result" class="card result hidden"></div>
+
+  <div class="card">
+    <h2><span class="hi">अधिसूचना क्या कहती है</span><span class="en">What the notices say</span></h2>
+    <ul class="steps">
+      <li><b><span class="hi">फोटो: 320×400 px (सुझाया साइज़), 30-100 KB</span><span class="en">Photo: 320×400 px (recommended size), 30-100 KB</span>.</b> <span class="hi">Annexure-II के शब्द: JPG/JPEG, 30 से 100 KB, सुझाया साइज़ 320×400 पिक्सेल (चौड़ाई:ऊँचाई 4:5), DPI 72 से 150। बैकग्राउंड सादा सफ़ेद या हल्का; चेहरा फोटो का 70-80% हो, छाया या लाल आँख न हो; स्कैन की हुई फोटो या सेल्फ़ी न डालें। धुंधली फोटो पर आवेदन रद्द हो सकता है। यहाँ बनी फ़ाइल में 96 DPI लिखा जाता है। यह Schedule-II, जुलाई 2026 का नियम है; नए शेड्यूल की अधिसूचना आने पर उससे मिला लें।</span><span class="en">In Annexure-II's words: JPG/JPEG, 30 to 100 KB, recommended 320×400 pixels (width:height 4:5), DPI 72 to 150. Plain white or light background; the face fills 70-80% of the photo with no shadows or red-eye; do not upload a scanned photo or a selfie. A blurred photo can get the application rejected. A file made here has 96 DPI written in it. This is the Schedule-II, July 2026 rule; match it against the notification of the next schedule when it comes out.</span></li>
+      <li><b><span class="hi">हस्ताक्षर: 300×120 px (सुझाया साइज़), 20-50 KB</span><span class="en">Signature: 300×120 px (recommended size), 20-50 KB</span>.</b> <span class="hi">Annexure-II: सफ़ेद कागज़ पर काले या नीले पेन से किया हस्ताक्षर, JPG/JPEG, 20 से 100 KB, सुझाया साइज़ 300×120 पिक्सेल (5:2), DPI 72 से 150; हस्ताक्षर फ्रेम का 70-80% हो, टाइप किया हुआ नाम नहीं। पोर्टल की यूज़र मैनुअल में हस्ताक्षर की अधिकतम सीमा 50 KB लिखी है, इसलिए यहाँ फ़ाइल 20-50 KB की बनती है, जो दोनों में आती है। धुंधले या बहुत छोटे हस्ताक्षर पर आवेदन रद्द हो सकता है।</span><span class="en">Annexure-II: your signature on white paper with a black or blue pen, JPG/JPEG, 20 to 100 KB, recommended 300×120 pixels (5:2), DPI 72 to 150; the signature fills 70-80% of the frame, and a typed name is not accepted. The portal's user manual gives 50 KB as the signature maximum, so the file made here is 20-50 KB, which fits both. A blurred or very small signature can get the application rejected.</span></li>
+    </ul>
+    <div class="src small"><span class="hi">स्रोत (आधिकारिक अधिसूचना, 8 दिसंबर 2026 को जाँची):</span><span class="en">Sources (official notices, checked 8 Dec 2026):</span><ul>
+      <li><a href="https://indiapost.gov.in/gdsonlineengagement/pdf/Annexure-II.pdf" rel="noopener" target="_blank">India Post, GDS Online Engagement Notification, Schedule-II, July 2026, Annexure-II, item 5 (uploading of photograph and signature)</a></li>
+      <li><a href="https://www.indiapost.gov.in/gdsonlineengagement/pdf/user-manual.pdf" rel="noopener" target="_blank">India Post, User Manual for the Online GDS Engagement Portal (APT 2.0), step 19, p. 19</a></li>
+    </ul><span class="hi">नई भर्ती में नियम बदल सकते हैं। अपलोड से पहले अपनी अधिसूचना से मिलान करें।</span><span class="en">Rules can change with each new recruitment. Match against your own notice before uploading.</span></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="hi">आम सवाल</span><span class="en">Common questions</span></h2>
+    <p><b><span class="hi">Annexure-II में हस्ताक्षर 100 KB तक लिखा है। यहाँ 50 KB क्यों?</span><span class="en">Annexure-II allows a signature up to 100 KB. Why 50 KB here?</span></b><br><span class="hi">दो आधिकारिक दस्तावेज़ अलग संख्या देते हैं: Annexure-II में 20 से 100 KB, और पोर्टल की यूज़र मैनुअल (चरण 19) में न्यूनतम 20 KB, अधिकतम 50 KB। 20-50 KB की फ़ाइल दोनों में आती है, इसलिए यहाँ वही बनती है।</span><span class="en">Two official documents give different numbers: Annexure-II says 20 to 100 KB, and the portal's user manual (step 19) says minimum 20 KB, maximum 50 KB. A 20-50 KB file fits both, so that is what is made here.</span></p>
+    <p><b><span class="hi">DPI कितना होना चाहिए?</span><span class="en">What DPI does it need?</span></b><br><span class="hi">Annexure-II के अनुसार 72 से 150 के बीच। यहाँ बनी फ़ाइल में 96 DPI लिखा जाता है, और बनने के बाद पेज फ़ाइल को दोबारा पढ़कर DPI, KB और पिक्सेल की जाँच दिखाता है।</span><span class="en">Between 72 and 150, by Annexure-II. A file made here has 96 DPI written in it, and after making it the page reads the file back and shows a check of its DPI, KB and pixels.</span></p>
+    <p><b><span class="hi">क्या सेल्फ़ी या स्कैन की हुई फोटो चलेगी?</span><span class="en">Can I use a selfie or a scanned photo?</span></b><br><span class="hi">Annexure-II के अनुसार नहीं: स्कैन की हुई फोटो या सेल्फ़ी न डालें। बैकग्राउंड सादा सफ़ेद या हल्का हो, चेहरा फोटो का 70-80% हो, छाया या लाल आँख न हो। धुंधली फोटो पर आवेदन रद्द हो सकता है।</span><span class="en">Not by Annexure-II: do not upload a scanned photo or a selfie. Use a plain white or light background, with the face filling 70-80% of the photo and no shadows or red-eye. A blurred photo can get the application rejected.</span></p>
+    <p><b><span class="hi">क्या अगले शेड्यूल में भी यही नियम रहेगा?</span><span class="en">Will the next schedule have the same rule?</span></b><br><span class="hi">यह हम नहीं जानते। यहाँ Schedule-II, जुलाई 2026 का नियम है। नए शेड्यूल की अधिसूचना आने पर उसके Annexure से मिला लें; संख्याएँ अलग हों तो &quot;अपना साइज़ और KB डालें&quot; चुनें।</span><span class="en">We do not know. This is the Schedule-II, July 2026 rule. When the notification for the next schedule comes out, match it against its Annexure; if the numbers differ, pick &quot;Enter your own size and KB&quot;.</span></p>
+    <p><b><span class="hi">क्या मेरी फोटो कहीं भेजी जाती है?</span><span class="en">Is my photo sent anywhere?</span></b><br><span class="hi">नहीं। फ़ाइल आपके फ़ोन या कंप्यूटर के ब्राउज़र में ही बनती है।</span><span class="en">No. The file is made inside the browser on your own phone or computer.</span></p>
+    <p class="small"><span class="hi">दूसरी परीक्षाओं के साइज़:</span><span class="en">Sizes for other exams:</span> <a href="../ibps-photo-signature-resize/">IBPS and SBI</a> · <a href="../ssc-signature-resize/">SSC</a> · <a href="../upsc-photo-signature-resize/">UPSC</a> · <a href="../photo-signature-resize/"><span class="hi">सभी परीक्षाएँ और अपना साइज़</span><span class="en">All exams and your own size</span></a> · <a href="../photo-name-date/"><span class="hi">फोटो पर नाम और तारीख़</span><span class="en">Name and date on photo</span></a> · <a href="../pdf-compressor/"><span class="hi">PDF का साइज़ कम करें</span><span class="en">Make a PDF smaller</span></a></p>
+  </div>
+</main>
+<footer class="wrap">
+  <p><b>यह सरकारी वेबसाइट नहीं है / This is not a government website.</b> <span class="hi">अपनी आधिकारिक अधिसूचना ज़रूर देखें। नियम हर भर्ती में बदल सकते हैं।</span><span class="en">Always check your official notification. Rules can change with each recruitment.</span></p>
+  <p><a href="../"><span class="hi">सभी टूल</span><span class="en">All tools</span></a> · <a href="../photo-signature-resize/"><span class="hi">फोटो और सिग्नेचर साइज़</span><span class="en">Photo and signature size</span></a> · <a href="../pdf-compressor/"><span class="hi">PDF साइज़ कम करें</span><span class="en">Make a PDF smaller</span></a> · <a href="../typing-test/"><span class="hi">टाइपिंग टेस्ट</span><span class="en">Typing test</span></a> · <a href="../krutidev-unicode-converter/"><span class="hi">कृतिदेव ↔ यूनिकोड</span><span class="en">Krutidev ↔ Unicode</span></a></p>
+</footer>
+<script src="../assets/presets.js"></script>
+<script src="../assets/uploadcheck.js"></script>
+<script src="../assets/caption.js"></script>
+<script src="../assets/resize.js"></script>
+</body>
+</html>

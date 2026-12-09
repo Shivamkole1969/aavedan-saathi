@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="hi" data-lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSC Photo Resize (20-200 KB) and Signature Resize (20-100 KB, three signatures) | आवेदन साथी</title>
+<meta name="description" content="Bring your UPSC photo to 20-200 KB and your three-times signature scan to 20-100 KB on your phone. KB limits from the official UPSC IES/ISS 2026, CAPF 2026 and ESE 2027 notices; the three-signature rule from the CSE 2026 and NDA/CDS 2027 notices. What the notices do not state (pixels, name and date) is said plainly. Free, nothing is uploaded. UPSC फोटो और हस्ताक्षर सही KB में।">
+<meta property="og:image" content="https://shivamkole1969.github.io/aavedan-saathi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shivamkole1969.github.io/aavedan-saathi/upsc-photo-signature-resize/">
+<meta name="theme-color" content="#0f766e">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+</head>
+<body data-start="upsc-photo">
+<!-- Built by tools/build_exam_pages.js from assets/presets.js. Do not edit by hand: change the presets or the tool and run the builder. -->
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">आवेदन साथी<small>Aavedan Saathi</small></a>
+  <button class="langbtn" id="langbtn" type="button">English</button>
+</div></header>
+<main class="wrap">
+  <h1><span class="hi">UPSC फोटो और हस्ताक्षर सही KB में बनाएँ</span><span class="en">Make your UPSC photo and signature the right KB</span><span class="kw">UPSC photo resize · UPSC signature resize · three signatures · name and date</span></h1>
+  <p class="lead"><span class="hi">UPSC के फॉर्म (CAF) में फोटो और हस्ताक्षर की .jpg फ़ाइल लगती है। नीचे KB की सीमाएँ हाल के UPSC नोटिस से ली गई हैं, और फ़ाइल आपके फ़ोन में ही बनती है। जो बात नोटिस में नहीं लिखी (जैसे पिक्सेल), वह यहाँ साफ़ बताई गई है। मुफ़्त, कोई लॉगिन नहीं।</span><span class="en">The UPSC form (CAF) takes your photo and signature as .jpg files. The KB limits below come from recent UPSC notices, and the file is made on your own phone. Where a notice is silent (for example on pixels), this page says so plainly. Free, no login.</span></p>
+
+  <div class="card">
+    <h2><span class="hi">UPSC के साइज़ एक नज़र में</span><span class="en">UPSC sizes at a glance</span></h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th><span class="hi">फ़ाइल</span><span class="en">File</span></th><th><span class="hi">पिक्सेल</span><span class="en">Pixels</span></th><th>KB</th><th>DPI</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><b><span class="hi">फोटो</span><span class="en">Photo</span></b></td><td><span class="hi">नोटिस में नहीं लिखा</span><span class="en">not stated in the notices</span></td><td>20-200 KB</td><td>—</td><td><button class="btn secondary" type="button" data-preset="upsc-photo"><span class="hi">यह बनाएँ</span><span class="en">Make this</span></button></td></tr>
+        <tr><td><b><span class="hi">हस्ताक्षर</span><span class="en">Signature</span></b></td><td><span class="hi">नोटिस में नहीं लिखा</span><span class="en">not stated in the notices</span></td><td>20-100 KB</td><td>—</td><td><button class="btn secondary" type="button" data-preset="upsc-sign"><span class="hi">यह बनाएँ</span><span class="en">Make this</span></button></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted"><span class="hi">&quot;यह बनाएँ&quot; दबाने पर नीचे वही विकल्प चुन लिया जाता है। फिर अपनी फोटो चुनें और &quot;फ़ाइल बनाएँ&quot; दबाएँ।</span><span class="en">&quot;Make this&quot; picks that option below. Then choose your photo and press &quot;Make the file&quot;.</span></p>
+  </div>
+
+  <div class="card">
+    <label for="preset"><span class="hi">1. परीक्षा और फ़ाइल चुनें</span><span class="en">1. Choose the exam and the file type</span></label>
+    <select id="preset"></select>
+    <div id="customBox" class="hidden">
+      <div class="row">
+        <div><label for="cw"><span class="hi">चौड़ाई (px)</span><span class="en">Width (px)</span></label><input id="cw" type="number" min="0" placeholder="140"></div>
+        <div><label for="ch"><span class="hi">ऊँचाई (px)</span><span class="en">Height (px)</span></label><input id="ch" type="number" min="0" placeholder="60"></div>
+      </div>
+      <div class="row">
+        <div><label for="cmin"><span class="hi">न्यूनतम KB</span><span class="en">Min KB</span></label><input id="cmin" type="number" min="0" value="10"></div>
+        <div><label for="cmax"><span class="hi">अधिकतम KB</span><span class="en">Max KB</span></label><input id="cmax" type="number" min="1" value="20"></div>
+        <div><label for="cdpi">DPI</label><input id="cdpi" type="number" min="0" placeholder="200"></div>
+      </div>
+      <p class="small muted"><span class="hi">पिक्सेल खाली छोड़ें तो सिर्फ़ KB बदला जाएगा।</span><span class="en">Leave pixels empty to change only the KB.</span></p>
+    </div>
+    <div id="info" class="small"></div>
+  </div>
+
+  <div class="card">
+    <label><span class="hi">2. फोटो चुनें या कैमरे से लें</span><span class="en">2. Choose a photo or take one</span></label>
+    <label class="filebox"><input id="file" type="file" accept="image/*"><span class="hi">📷 यहाँ टैप करके फोटो चुनें</span><span class="en">📷 Tap here to choose a photo</span></label>
+    <div id="check" class="hidden"></div>
+    <div id="editor" class="hidden">
+      <p class="small muted"><span class="hi">पीले फ्रेम को उँगली से खिसकाएँ। ज़ूम से फ्रेम छोटा-बड़ा करें।</span><span class="en">Drag the yellow frame with your finger. Use zoom to make it smaller or larger.</span></p>
+      <div class="stage"><canvas id="stage"></canvas></div>
+      <div class="row" id="zoomRow">
+        <div><label for="zoom"><span class="hi">ज़ूम</span><span class="en">Zoom</span></label><input id="zoom" type="range" min="20" max="100" value="100"></div>
+      </div>
+      <label class="small" style="font-weight:400"><input id="clean" type="checkbox"> <span class="hi">कागज़ को सफ़ेद और स्याही को गहरा करें (सिग्नेचर, अंगूठा, घोषणा के लिए)</span><span class="en">Make the paper white and the ink darker (for signature, thumb, declaration)</span></label>
+      <label class="small" style="font-weight:400;display:block;margin-top:.5rem"><input id="capOn" type="checkbox"> <span class="hi">फोटो के नीचे नाम और तारीख़ छापें (जिस फॉर्म में माँगा हो, जैसे Kerala PSC)</span><span class="en">Print the name and date at the bottom of the photo (for forms that ask for it, such as Kerala PSC)</span></label>
+      <div id="capFields" class="hidden">
+        <div class="row">
+          <div><label for="capName"><span class="hi">नाम (जैसा फॉर्म में है)</span><span class="en">Name (as in your form)</span></label><input id="capName" type="text" maxlength="40" autocomplete="off" autocapitalize="characters"></div>
+        </div>
+        <div class="row">
+          <div><label for="capDate"><span class="hi">फोटो खींचने की तारीख़</span><span class="en">Date the photo was taken</span></label><input id="capDate" type="date"></div>
+          <div><label for="capSep"><span class="hi">तारीख़ कैसे लिखें</span><span class="en">Date style</span></label><select id="capSep"><option value="-">DD-MM-YYYY</option><option value="/">DD/MM/YYYY</option><option value=".">DD.MM.YYYY</option></select></div>
+        </div>
+        <p class="small muted"><span class="hi">नाम और तारीख़ फ़ाइल के निचले पाँचवें हिस्से में सफ़ेद पट्टी पर काले अक्षरों में छपते हैं; फोटो उसके ऊपर रहती है। फ़ाइल के पिक्सेल और KB वही रहते हैं जो ऊपर चुने हैं। तारीख़ वही लिखें जिस दिन फोटो सच में खींची गई।</span><span class="en">The name and date are printed in black on a white band in the bottom fifth of the file; the photo sits above it. The file keeps the pixels and KB chosen above. Use the date the photo was really taken.</span></p>
+      </div>
+      <div class="btns">
+        <button class="btn secondary" id="rotate" type="button"><span class="hi">↻ घुमाएँ</span><span class="en">↻ Rotate</span></button>
+        <button class="btn" id="makeBtn" type="button" data-hi="फ़ाइल बनाएँ" data-en="Make the file">फ़ाइल बनाएँ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="result" class="card result hidden"></div>
+
+  <div class="card">
+    <h2><span class="hi">अधिसूचना क्या कहती है</span><span class="en">What the notices say</span></h2>
+    <ul class="steps">
+      <li><b><span class="hi">फोटो: .jpg, 20-200 KB</span><span class="en">Photo: .jpg, 20-200 KB</span>.</b> <span class="hi">KB सीमा IES/ISS और CAPF 2026 नोटिस से ली गई है; पिक्सेल साइज़ हमने यहाँ नहीं जाँचा। UPSC ESE 2027 नोटिस (16.09.2026) में फोटो और हस्ताक्षर दोनों 20-300 KB हैं; यहाँ बनी 20-200 KB फ़ाइल उसमें भी आती है। NDA और CDS 2027 (नोटिस 2 दिसंबर 2026, आवेदन 22 दिसंबर 2026 शाम 6 बजे तक): नोटिस में KB सीमा नहीं लिखी, वह upsconline.nic.in के अपलोड पेज पर देखें। फॉर्म भरते समय फोटो अपलोड करने के साथ कैमरे से लाइव फोटो भी लेनी होती है; दोनों साफ़ हों।</span><span class="en">The KB range comes from the IES/ISS and CAPF 2026 notices; the pixel size was not checked here. The UPSC ESE 2027 notice (16.09.2026) allows 20-300 KB for photo and signature; a file made here at 20-200 KB also fits. NDA and CDS 2027 (notices of 2 Dec 2026, apply by 22 Dec 2026, 6 PM): the notices give no KB limit; check the upload page on upsconline.nic.in. Besides uploading a photo, you also take a live photo with the camera while filling the form; both must be clear.</span></li>
+      <li><b><span class="hi">हस्ताक्षर: .jpg, 20-100 KB</span><span class="en">Signature: .jpg, 20-100 KB</span>.</b> <span class="hi">CSE 2026 और NDA/CDS 2027 नोटिस: सादे सफ़ेद कागज़ पर काली स्याही से तीन बार, एक के नीचे एक हस्ताक्षर करें और वही स्कैन अपलोड करें। ESE 2027 नोटिस में 20-300 KB है; यहाँ बनी 20-100 KB फ़ाइल उसमें भी आती है। NDA/CDS 2027 नोटिस में KB सीमा नहीं लिखी; upsconline.nic.in का अपलोड पेज देखें।</span><span class="en">CSE 2026 and NDA/CDS 2027 notices: sign three times, one below the other, in black ink on plain white paper, and upload that scan. The ESE 2027 notice allows 20-300 KB; a file made here at 20-100 KB also fits. The NDA/CDS 2027 notices give no KB limit; check the upload page on upsconline.nic.in.</span></li>
+    </ul>
+    <div class="src small"><span class="hi">स्रोत (आधिकारिक अधिसूचना, 2 दिसंबर 2026 को जाँची):</span><span class="en">Sources (official notices, checked 2 Dec 2026):</span><ul>
+      <li><a href="https://www.upsc.gov.in/uploads/2026/05/Indian-Economic-Service-Indian-Statistical-Service-Examination-2026-Notice-E.pdf" rel="noopener" target="_blank">UPSC IES/ISS 2026, Notice No. 07/2026 (11.02.2026), p. 26</a></li>
+      <li><a href="https://www.upsc.gov.in/uploads/2026/07/ExamNotifi_CAPF_AC_Exam_2026_Eng_20022026.pdf" rel="noopener" target="_blank">UPSC CAPF (AC) 2026, Notice No. 08/2026 (20.02.2026), p. 15</a></li>
+      <li><a href="https://www.upsc.gov.in/uploads/2026/09/Notif-ESEP-2027-Engl-160926.pdf" rel="noopener" target="_blank">UPSC ESE 2027, Notice No. 02/2027-ENGG (16.09.2026), instruction 4: photo and signature 20-300 KB each</a></li>
+      <li><a href="https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf" rel="noopener" target="_blank">UPSC NDA &amp; NA (I) 2027, Notice No. 03/2027 (02.12.2026), p. 2, Notes 2-4: no KB limit, see the portal</a></li>
+      <li><a href="https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf" rel="noopener" target="_blank">UPSC CDS (I) 2027, Notice No. 04/2027 (02.12.2026), p. 2, Notes 2-4: no KB limit, see the portal</a></li>
+      <li><a href="https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf" rel="noopener" target="_blank">UPSC CSE 2026, Notice No. 05/2026-CSE (04.02.2026), p. 2</a></li>
+    </ul><span class="hi">नई भर्ती में नियम बदल सकते हैं। अपलोड से पहले अपनी अधिसूचना से मिलान करें।</span><span class="en">Rules can change with each new recruitment. Match against your own notice before uploading.</span></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="hi">आम सवाल</span><span class="en">Common questions</span></h2>
+    <p><b><span class="hi">तीन हस्ताक्षर कैसे करने हैं?</span><span class="en">How do I do the three signatures?</span></b><br><span class="hi">CSE 2026 और NDA/CDS 2027 नोटिस (नोट 3): सादे सफ़ेद कागज़ पर काली स्याही से तीन बार, एक के नीचे एक, हस्ताक्षर करें और उसी की स्कैन या फोटो अपलोड करें। यहाँ &quot;UPSC हस्ताक्षर&quot; चुनें और पीले फ्रेम में तीनों हस्ताक्षर रखें।</span><span class="en">CSE 2026 and NDA/CDS 2027 notices (Note 3): sign three times, one below the other, in black ink on plain white paper, and upload a scan or photo of that sheet. Here, pick &quot;UPSC signature&quot; and keep all three signatures inside the yellow frame.</span></p>
+    <p><b><span class="hi">क्या UPSC फोटो पर नाम और तारीख़ माँगता है?</span><span class="en">Does UPSC want the name and date on the photo?</span></b><br><span class="hi">जो छह नोटिस हमने पढ़े (CSE 2026, IES/ISS 2026, CAPF 2026, ESE 2027, NDA और CDS 2027), उनमें यह नहीं लिखा। नोटिस फोटो के निर्देशों के लिए upsconline.nic.in के &quot;Instructions and FAQs &gt; Photos and Signature&quot; पेज को देखने को कहते हैं। अगर वहाँ का अपलोड पेज नाम और तारीख़ माँगे, तो ऊपर फोटो चुनने के बाद &quot;फोटो के नीचे नाम और तारीख़ छापें&quot; पर टिक करें।</span><span class="en">The six notices we read (CSE 2026, IES/ISS 2026, CAPF 2026, ESE 2027, NDA and CDS 2027) do not say so. For photo instructions they point to &quot;Instructions and FAQs &gt; Photos and Signature&quot; on upsconline.nic.in. If the upload page there asks for a name and date, choose your photo above and tick &quot;Print the name and date at the bottom of the photo&quot;.</span></p>
+    <p><b><span class="hi">पिक्सेल कितने रखूँ?</span><span class="en">How many pixels should it be?</span></b><br><span class="hi">इन नोटिस में पिक्सेल नहीं लिखे, इसलिए UPSC विकल्प सिर्फ़ KB बदलते हैं और आपकी फोटो के पिक्सेल वैसे ही रखते हैं (KB सीमा में न आए तो घटाते हैं और बता देते हैं)। पोर्टल का अपलोड पेज कोई पिक्सेल माँगे तो &quot;अपना साइज़ और KB डालें&quot; चुनें।</span><span class="en">These notices give no pixel size, so the UPSC options change only the KB and keep your photo's pixels (they are reduced, and you are told, only if the KB cannot be reached otherwise). If the portal's upload page asks for a pixel size, pick &quot;Enter your own size and KB&quot;.</span></p>
+    <p><b><span class="hi">ESE 2027 में 20-300 KB लिखा है। यह फ़ाइल चलेगी?</span><span class="en">ESE 2027 says 20-300 KB. Will this file work?</span></b><br><span class="hi">हाँ। ESE 2027 नोटिस (16.09.2026) फोटो और हस्ताक्षर दोनों के लिए 20-300 KB देता है; यहाँ बनी 20-200 KB की फोटो और 20-100 KB का हस्ताक्षर उस सीमा के अंदर हैं।</span><span class="en">Yes. The ESE 2027 notice (16.09.2026) allows 20-300 KB for both photo and signature; the 20-200 KB photo and 20-100 KB signature made here are inside that range.</span></p>
+    <p><b><span class="hi">क्या मेरी फोटो कहीं भेजी जाती है?</span><span class="en">Is my photo sent anywhere?</span></b><br><span class="hi">नहीं। फ़ाइल आपके फ़ोन या कंप्यूटर के ब्राउज़र में ही बनती है।</span><span class="en">No. The file is made inside the browser on your own phone or computer.</span></p>
+    <p class="small"><span class="hi">दूसरी परीक्षाओं के साइज़:</span><span class="en">Sizes for other exams:</span> <a href="../ibps-photo-signature-resize/">IBPS and SBI</a> · <a href="../ssc-signature-resize/">SSC</a> · <a href="../gds-photo-signature-resize/">India Post GDS</a> · <a href="../photo-signature-resize/"><span class="hi">सभी परीक्षाएँ और अपना साइज़</span><span class="en">All exams and your own size</span></a> · <a href="../photo-name-date/"><span class="hi">फोटो पर नाम और तारीख़</span><span class="en">Name and date on photo</span></a> · <a href="../pdf-compressor/"><span class="hi">PDF का साइज़ कम करें</span><span class="en">Make a PDF smaller</span></a></p>
+  </div>
+</main>
+<footer class="wrap">
+  <p><b>यह सरकारी वेबसाइट नहीं है / This is not a government website.</b> <span class="hi">अपनी आधिकारिक अधिसूचना ज़रूर देखें। नियम हर भर्ती में बदल सकते हैं।</span><span class="en">Always check your official notification. Rules can change with each recruitment.</span></p>
+  <p><a href="../"><span class="hi">सभी टूल</span><span class="en">All tools</span></a> · <a href="../photo-signature-resize/"><span class="hi">फोटो और सिग्नेचर साइज़</span><span class="en">Photo and signature size</span></a> · <a href="../pdf-compressor/"><span class="hi">PDF साइज़ कम करें</span><span class="en">Make a PDF smaller</span></a> · <a href="../typing-test/"><span class="hi">टाइपिंग टेस्ट</span><span class="en">Typing test</span></a> · <a href="../krutidev-unicode-converter/"><span class="hi">कृतिदेव ↔ यूनिकोड</span><span class="en">Krutidev ↔ Unicode</span></a></p>
+</footer>
+<script src="../assets/presets.js"></script>
+<script src="../assets/uploadcheck.js"></script>
+<script src="../assets/caption.js"></script>
+<script src="../assets/resize.js"></script>
+</body>
+</html>
