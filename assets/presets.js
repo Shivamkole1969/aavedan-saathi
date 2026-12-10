@@ -1,4 +1,4 @@
-// Upload presets. Every number comes from the official notice named in `sources` (re-checked 19 Nov 2026; first checked 12 Nov 2026; DSSSB added 30 Nov 2026;
+// Upload presets. Every number comes from the official notice named in `sources` (all 19 notices re-read and every number re-checked 10 Dec 2026; first checked 12 Nov 2026; DSSSB added 30 Nov 2026;
 // UPSC links moved to upsc.gov.in/uploads/ and NDA/CDS 2027 notices added 2 Dec 2026; Kerala PSC and India Post GDS added 8 Dec 2026). tools/check_links.sh checks every source link.
 // Add a preset only after reading its official PDF; never from a blog.
 (function () {
@@ -26,7 +26,7 @@
     { t: 'UPSC ESE 2027, Notice No. 02/2027-ENGG (16.09.2026), instruction 4: photo and signature 20-300 KB each', url: UP + '2026/09/Notif-ESEP-2027-Engl-160926.pdf' }
   ].concat(UPSC_DEF);
   var UPSC_SIGN = UPSC.concat([{ t: 'UPSC CSE 2026, Notice No. 05/2026-CSE (04.02.2026), p. 2', url: UP + '2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf' }]);
-  var UPSC_DATE = { hi: '2 दिसंबर 2026', en: '2 Dec 2026' };
+  var UPSC_DATE = { hi: '10 दिसंबर 2026', en: '10 Dec 2026' };
   var G_IBPS = { hi: 'IBPS PO/क्लर्क 2026 · SBI PO 2026-27 · SBI क्लर्क 2026', en: 'IBPS PO/Clerk 2026 · SBI PO 2026-27 · SBI Clerk 2026' };
   var G_SSC = { hi: 'SSC CGL/CHSL 2026 · GD 2026 · MTS 2025', en: 'SSC CGL/CHSL 2026 · GD 2026 · MTS 2025' };
   var G_UPSC = { hi: 'UPSC (2026, ESE 2027 और NDA/CDS 2027 की अधिसूचनाएँ)', en: 'UPSC (2026, ESE 2027 and NDA/CDS 2027 notices)' };
@@ -36,7 +36,7 @@
     hi: 'OARS पर नया पंजीकरण करते समय पहचान पत्र की स्कैन की हुई JPG। कार्ड की सारी जानकारी और फोटो साफ़ दिखें; धुंधली फ़ाइल न डालें। आधार नंबर देने पर पहचान पत्र अपलोड नहीं करना पड़ता (बिंदु 3)। DSSSB के फोटो और हस्ताक्षर के साइज़ इस विज्ञापन में नहीं लिखे; वे OARS पोर्टल पर ही देखें।',
     en: 'The scanned JPG of your photo ID for a new registration on OARS. All details and the photo on the card must be clear; do not upload a blurred file. If you give your Aadhaar number, no ID scan is needed (item 3). DSSSB\'s photo and signature sizes are not in this advertisement; check them on the OARS portal itself.'
   };
-  var DSSSB_DATE = { hi: '30 नवंबर 2026', en: '30 Nov 2026' };
+  var DSSSB_DATE = { hi: '10 दिसंबर 2026', en: '10 Dec 2026' };
   // Kerala PSC: both documents read on 8 Dec 2026. The pixel and KB limit is written out in the departmental-test notification;
   // the category notification repeats the name/date and six-month rules and points to the General Conditions for the rest.
   var G_KPSC = { hi: 'Kerala PSC (वन टाइम रजिस्ट्रेशन प्रोफ़ाइल)', en: 'Kerala PSC (One Time Registration profile)' };
@@ -44,7 +44,7 @@
     { t: 'Kerala PSC Notification No. DE 3-1/2/2026-KPSC (24.09.2026), photograph paragraph: 200 px high, 150 px wide, not over 30 KB, JPG; name and date at the bottom', url: 'https://www.keralapsc.gov.in/sites/default/files/2026-09/dept-divisional-accountant-sep-2026.pdf' },
     { t: 'Kerala PSC Category No. 880/2025 (Gazette 31.12.2025): photo taken within 6 months for a new profile; name and date printed legibly at the bottom portion', url: 'https://keralapsc.gov.in/sites/default/files/2026-01/noti-880-25.pdf' }
   ];
-  var KPSC_DATE = { hi: '8 दिसंबर 2026', en: '8 Dec 2026' };
+  var KPSC_DATE = { hi: '10 दिसंबर 2026', en: '10 Dec 2026' };
   // India Post GDS: both documents read on 8 Dec 2026. The Annexure calls the pixel sizes "recommended"; the user manual gives a
   // tighter signature maximum (50 KB, the Annexure says 100 KB), so the signature option stays at 20-50 KB, which fits both.
   var G_GDS = { hi: 'India Post GDS (ऑनलाइन एंगेजमेंट) · Schedule-II, जुलाई 2026', en: 'India Post GDS (Online Engagement) · Schedule-II, July 2026' };
@@ -52,7 +52,7 @@
     { t: 'India Post, GDS Online Engagement Notification, Schedule-II, July 2026, Annexure-II, item 5 (uploading of photograph and signature)', url: 'https://indiapost.gov.in/gdsonlineengagement/pdf/Annexure-II.pdf' },
     { t: 'India Post, User Manual for the Online GDS Engagement Portal (APT 2.0), step 19, p. 19', url: 'https://www.indiapost.gov.in/gdsonlineengagement/pdf/user-manual.pdf' }
   ];
-  var GDS_DATE = { hi: '8 दिसंबर 2026', en: '8 Dec 2026' };
+  var GDS_DATE = { hi: '10 दिसंबर 2026', en: '10 Dec 2026' };
   var G_OWN = { hi: 'अपना साइज़', en: 'Your own size' };
   var SSC_PHOTO = {
     hi: 'SSC में फोटो अपलोड नहीं होती: फॉर्म भरते समय वेबकैम या mySSC ऐप से लाइव फोटो ली जाती है (CGL 2026, पैरा 9.4-9.5)। अच्छी रोशनी, सादा बैकग्राउंड; पैरा 9.5(v): टोपी, मास्क या चश्मा नहीं।',
