@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="hi" data-lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEET Photo Resize (10-200 KB) and Signature Resize (10-100 KB) | आवेदन साथी</title>
+<meta name="description" content="Bring your NEET (UG) passport-size photo to 10-200 KB and your signature to 10-100 KB, as JPG, on your phone. Limits from NTA's NEET (UG) 2026 Information Bulletin; the 2027 bulletin is not out yet. Free, nothing is uploaded. NEET फोटो और हस्ताक्षर सही KB में।">
+<meta property="og:image" content="https://shivamkole1969.github.io/aavedan-saathi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shivamkole1969.github.io/aavedan-saathi/neet-photo-signature-resize/">
+<meta name="theme-color" content="#0f766e">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/common.js"></script>
+</head>
+<body data-start="neet-photo">
+<!-- Built by tools/build_exam_pages.js from assets/presets.js. Do not edit by hand: change the presets or the tool and run the builder. -->
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">आवेदन साथी<small>Aavedan Saathi</small></a>
+  <button class="langbtn" id="langbtn" type="button">English</button>
+</div></header>
+<main class="wrap">
+  <h1><span class="hi">NEET फोटो और हस्ताक्षर सही KB में बनाएँ</span><span class="en">Make your NEET photo and signature the right KB</span><span class="kw">NEET photo size · NEET signature size · NEET photo resize 10 to 200 kb</span></h1>
+  <p class="lead"><span class="hi">NEET (UG) के फॉर्म में फोटो और हस्ताक्षर की JPG फ़ाइल लगती है। नीचे की KB सीमाएँ NTA की NEET (UG) 2026 सूचना बुलेटिन से ली गई हैं; 2027 की बुलेटिन अभी नहीं आई है। फ़ाइल आपके फ़ोन में ही बनती है। मुफ़्त, कोई लॉगिन नहीं।</span><span class="en">The NEET (UG) form takes your photo and signature as JPG files. The KB limits below come from NTA's NEET (UG) 2026 Information Bulletin; the 2027 bulletin is not out yet. The file is made on your own phone. Free, no login.</span></p>
+
+  <div class="card">
+    <h2><span class="hi">NEET के साइज़ एक नज़र में</span><span class="en">NEET sizes at a glance</span></h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th><span class="hi">फ़ाइल</span><span class="en">File</span></th><th><span class="hi">पिक्सेल</span><span class="en">Pixels</span></th><th>KB</th><th>DPI</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><b><span class="hi">फोटो (पासपोर्ट साइज़)</span><span class="en">Photo (passport size)</span></b></td><td><span class="hi">बुलेटिन में नहीं लिखा</span><span class="en">not stated in the bulletin</span></td><td>10-200 KB</td><td>—</td><td><button class="btn secondary" type="button" data-preset="neet-photo"><span class="hi">यह बनाएँ</span><span class="en">Make this</span></button></td></tr>
+        <tr><td><b><span class="hi">हस्ताक्षर</span><span class="en">Signature</span></b></td><td><span class="hi">बुलेटिन में नहीं लिखा</span><span class="en">not stated in the bulletin</span></td><td>10-100 KB</td><td>—</td><td><button class="btn secondary" type="button" data-preset="neet-sign"><span class="hi">यह बनाएँ</span><span class="en">Make this</span></button></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted"><span class="hi">&quot;यह बनाएँ&quot; दबाने पर नीचे वही विकल्प चुन लिया जाता है। फिर अपनी फोटो चुनें और &quot;फ़ाइल बनाएँ&quot; दबाएँ।</span><span class="en">&quot;Make this&quot; picks that option below. Then choose your photo and press &quot;Make the file&quot;.</span></p>
+  </div>
+
+  <div class="card">
+    <label for="preset"><span class="hi">1. परीक्षा और फ़ाइल चुनें</span><span class="en">1. Choose the exam and the file type</span></label>
+    <select id="preset"></select>
+    <div id="customBox" class="hidden">
+      <div class="row">
+        <div><label for="cw"><span class="hi">चौड़ाई (px)</span><span class="en">Width (px)</span></label><input id="cw" type="number" min="0" placeholder="140"></div>
+        <div><label for="ch"><span class="hi">ऊँचाई (px)</span><span class="en">Height (px)</span></label><input id="ch" type="number" min="0" placeholder="60"></div>
+      </div>
+      <div class="row">
+        <div><label for="cmin"><span class="hi">न्यूनतम KB</span><span class="en">Min KB</span></label><input id="cmin" type="number" min="0" value="10"></div>
+        <div><label for="cmax"><span class="hi">अधिकतम KB</span><span class="en">Max KB</span></label><input id="cmax" type="number" min="1" value="20"></div>
+        <div><label for="cdpi">DPI</label><input id="cdpi" type="number" min="0" placeholder="200"></div>
+      </div>
+      <p class="small muted"><span class="hi">पिक्सेल खाली छोड़ें तो सिर्फ़ KB बदला जाएगा।</span><span class="en">Leave pixels empty to change only the KB.</span></p>
+    </div>
+    <div id="info" class="small"></div>
+  </div>
+
+  <div class="card">
+    <label><span class="hi">2. फोटो चुनें या कैमरे से लें</span><span class="en">2. Choose a photo or take one</span></label>
+    <label class="filebox"><input id="file" type="file" accept="image/*"><span class="hi">📷 यहाँ टैप करके फोटो चुनें</span><span class="en">📷 Tap here to choose a photo</span></label>
+    <div id="check" class="hidden"></div>
+    <div id="editor" class="hidden">
+      <p class="small muted"><span class="hi">पीले फ्रेम को उँगली से खिसकाएँ। ज़ूम से फ्रेम छोटा-बड़ा करें।</span><span class="en">Drag the yellow frame with your finger. Use zoom to make it smaller or larger.</span></p>
+      <div class="stage"><canvas id="stage"></canvas></div>
+      <div class="row" id="zoomRow">
+        <div><label for="zoom"><span class="hi">ज़ूम</span><span class="en">Zoom</span></label><input id="zoom" type="range" min="20" max="100" value="100"></div>
+      </div>
+      <label class="small" style="font-weight:400"><input id="clean" type="checkbox"> <span class="hi">कागज़ को सफ़ेद और स्याही को गहरा करें (सिग्नेचर, अंगूठा, घोषणा के लिए)</span><span class="en">Make the paper white and the ink darker (for signature, thumb, declaration)</span></label>
+      <label class="small" style="font-weight:400;display:block;margin-top:.5rem"><input id="capOn" type="checkbox"> <span class="hi">फोटो के नीचे नाम और तारीख़ छापें (जिस फॉर्म में माँगा हो, जैसे Kerala PSC)</span><span class="en">Print the name and date at the bottom of the photo (for forms that ask for it, such as Kerala PSC)</span></label>
+      <div id="capFields" class="hidden">
+        <div class="row">
+          <div><label for="capName"><span class="hi">नाम (जैसा फॉर्म में है)</span><span class="en">Name (as in your form)</span></label><input id="capName" type="text" maxlength="40" autocomplete="off" autocapitalize="characters"></div>
+        </div>
+        <div class="row">
+          <div><label for="capDate"><span class="hi">फोटो खींचने की तारीख़</span><span class="en">Date the photo was taken</span></label><input id="capDate" type="date"></div>
+          <div><label for="capSep"><span class="hi">तारीख़ कैसे लिखें</span><span class="en">Date style</span></label><select id="capSep"><option value="-">DD-MM-YYYY</option><option value="/">DD/MM/YYYY</option><option value=".">DD.MM.YYYY</option></select></div>
+        </div>
+        <p class="small muted"><span class="hi">नाम और तारीख़ फ़ाइल के निचले पाँचवें हिस्से में सफ़ेद पट्टी पर काले अक्षरों में छपते हैं; फोटो उसके ऊपर रहती है। फ़ाइल के पिक्सेल और KB वही रहते हैं जो ऊपर चुने हैं। तारीख़ वही लिखें जिस दिन फोटो सच में खींची गई।</span><span class="en">The name and date are printed in black on a white band in the bottom fifth of the file; the photo sits above it. The file keeps the pixels and KB chosen above. Use the date the photo was really taken.</span></p>
+      </div>
+      <div class="btns">
+        <button class="btn secondary" id="rotate" type="button"><span class="hi">↻ घुमाएँ</span><span class="en">↻ Rotate</span></button>
+        <button class="btn" id="makeBtn" type="button" data-hi="फ़ाइल बनाएँ" data-en="Make the file">फ़ाइल बनाएँ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="result" class="card result hidden"></div>
+
+  <div class="card">
+    <h2><span class="hi">अधिसूचना क्या कहती है</span><span class="en">What the notices say</span></h2>
+    <ul class="steps">
+      <li><b><span class="hi">फोटो (पासपोर्ट साइज़): JPG, 10-200 KB</span><span class="en">Photo (passport size): JPG, 10-200 KB</span>.</b> <span class="hi">2026 की बुलेटिन के शब्द: हाल की पासपोर्ट साइज़ फोटो, रंगीन या ब्लैक एंड व्हाइट, 80% चेहरा (कान दिखें, मास्क नहीं), सफ़ेद बैकग्राउंड; JPG/JPEG, 10 से 200 KB। चश्मा तभी जब रोज़ पहनते हों; पोलरॉइड और कंप्यूटर से बनी फोटो मान्य नहीं। बुलेटिन पिक्सेल साइज़ नहीं देती। यह NEET (UG) 2026 का नियम है; 2027 की बुलेटिन आने पर उससे मिला लें।</span><span class="en">In the 2026 bulletin's words: a recent passport-size photo, colour or black and white, with 80% face (ears visible, no mask) against a white background; JPG/JPEG, 10 to 200 KB. Spectacles only if you wear them regularly; Polaroid and computer-generated photos are not accepted. The bulletin gives no pixel size. This is the NEET (UG) 2026 rule; match it against the 2027 bulletin when it comes out.</span></li>
+      <li><b><span class="hi">हस्ताक्षर: JPG, 10-100 KB</span><span class="en">Signature: JPG, 10-100 KB</span>.</b> <span class="hi">2026 की बुलेटिन: हस्ताक्षर की फ़ाइल JPG/JPEG में, 10 से 100 KB। बुलेटिन पिक्सेल साइज़ नहीं देती। 2027 की बुलेटिन आने पर उससे मिला लें।</span><span class="en">2026 bulletin: the signature file in JPG/JPEG, 10 to 100 KB. The bulletin gives no pixel size. Match it against the 2027 bulletin when it comes out.</span></li>
+    </ul>
+    <p class="note"><span class="hi">NEET में दोनों हाथों की उँगलियों और अँगूठों के निशान भी अपलोड होते हैं। 2026 की बुलेटिन इसकी दो अलग सीमाएँ देती है: पृष्ठ 16 पर 10 से 200 KB और पृष्ठ 17 पर 50 से 300 KB। इसलिए यहाँ उसका तैयार विकल्प नहीं है; फॉर्म जो सीमा दिखाए, उसे &quot;अपना साइज़ और KB डालें&quot; में भरें।</span><span class="en">NEET also asks for the finger and thumb impressions of both hands. The 2026 bulletin gives two different limits for that file: 10 to 200 KB on page 16 and 50 to 300 KB on page 17. So there is no ready option for it here; put the limit your form shows into &quot;Enter your own size and KB&quot;.</span></p>
+    <div class="src small"><span class="hi">स्रोत (आधिकारिक अधिसूचना, 11 दिसंबर 2026 को जाँची):</span><span class="en">Sources (official notices, checked 11 Dec 2026):</span><ul>
+      <li><a href="https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602231394640855.pdf" rel="noopener" target="_blank">NTA, Information Bulletin NEET (UG)-2026, item d (i)-(iii) on printed p. 16 and the photograph notes on printed p. 17</a></li>
+    </ul><span class="hi">नई भर्ती में नियम बदल सकते हैं। अपलोड से पहले अपनी अधिसूचना से मिलान करें।</span><span class="en">Rules can change with each new recruitment. Match against your own notice before uploading.</span></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="hi">आम सवाल</span><span class="en">Common questions</span></h2>
+    <p><b><span class="hi">क्या ये 2027 के नियम हैं?</span><span class="en">Are these the 2027 rules?</span></b><br><span class="hi">नहीं। ये NEET (UG) 2026 की बुलेटिन के नियम हैं, जो 11 दिसंबर 2026 को neet.nta.nic.in पर सबसे नई बुलेटिन थी। 2027 की बुलेटिन आने पर उससे मिला लें; संख्याएँ अलग हों तो &quot;अपना साइज़ और KB डालें&quot; चुनें।</span><span class="en">No. These are the rules of the NEET (UG) 2026 bulletin, which was the newest bulletin on neet.nta.nic.in on 11 December 2026. Match them against the 2027 bulletin when it comes out; if the numbers differ, pick &quot;Enter your own size and KB&quot;.</span></p>
+    <p><b><span class="hi">उँगलियों और अँगूठे के निशान की फ़ाइल कितने KB की हो?</span><span class="en">How many KB should the finger and thumb impression file be?</span></b><br><span class="hi">2026 की बुलेटिन इसकी दो अलग सीमाएँ देती है: पृष्ठ 16 पर 10 से 200 KB और पृष्ठ 17 पर 50 से 300 KB। कौन-सी लागू होगी, यह हम नहीं कह सकते। फॉर्म का अपलोड पेज जो सीमा दिखाए, उसे &quot;अपना साइज़ और KB डालें&quot; में भरें।</span><span class="en">The 2026 bulletin gives two different limits for it: 10 to 200 KB on page 16 and 50 to 300 KB on page 17. We cannot say which one applies. Put the limit your form's upload page shows into &quot;Enter your own size and KB&quot;.</span></p>
+    <p><b><span class="hi">क्या ब्लैक एंड व्हाइट फोटो चलेगी? चश्मा?</span><span class="en">Is a black and white photo allowed? Spectacles?</span></b><br><span class="hi">2026 की बुलेटिन के अनुसार पासपोर्ट साइज़ फोटो रंगीन या ब्लैक एंड व्हाइट हो सकती है, 80% चेहरा (कान दिखें, मास्क नहीं) और सफ़ेद बैकग्राउंड के साथ। चश्मा तभी जब रोज़ पहनते हों। पोलरॉइड और कंप्यूटर से बनी फोटो मान्य नहीं।</span><span class="en">By the 2026 bulletin the passport-size photo may be colour or black and white, with 80% face (ears visible, no mask) and a white background. Spectacles only if you wear them regularly. Polaroid and computer-generated photos are not accepted.</span></p>
+    <p><b><span class="hi">पोस्टकार्ड साइज़ फोटो का क्या?</span><span class="en">What about the postcard-size photo?</span></b><br><span class="hi">2026 की बुलेटिन उम्मीदवारों को 6 से 8 पासपोर्ट साइज़ और 4 से 6 पोस्टकार्ड साइज़ (4&quot;×6&quot;) रंगीन फोटो सफ़ेद बैकग्राउंड के साथ पास रखने को कहती है। पोस्टकार्ड फोटो की अपलोड फ़ाइल की KB सीमा हमें उस हिस्से में नहीं मिली, इसलिए यहाँ उसका तैयार विकल्प नहीं है।</span><span class="en">The 2026 bulletin tells candidates to keep 6 to 8 passport-size and 4 to 6 postcard-size (4&quot;×6&quot;) colour photos with a white background. We did not find a KB limit for a postcard photo upload in that part, so there is no ready option for it here.</span></p>
+    <p><b><span class="hi">क्या मेरी फोटो कहीं भेजी जाती है?</span><span class="en">Is my photo sent anywhere?</span></b><br><span class="hi">नहीं। फ़ाइल आपके फ़ोन या कंप्यूटर के ब्राउज़र में ही बनती है।</span><span class="en">No. The file is made inside the browser on your own phone or computer.</span></p>
+    <p class="small"><span class="hi">दूसरी परीक्षाओं के साइज़:</span><span class="en">Sizes for other exams:</span> <a href="../ibps-photo-signature-resize/">IBPS and SBI</a> · <a href="../ssc-signature-resize/">SSC</a> · <a href="../upsc-photo-signature-resize/">UPSC</a> · <a href="../gds-photo-signature-resize/">India Post GDS</a> · <a href="../jee-main-photo-signature-resize/">JEE Main</a> · <a href="../cuet-photo-signature-resize/">CUET</a> · <a href="../ctet-photo-signature-resize/">CTET</a> · <a href="../photo-signature-resize/"><span class="hi">सभी परीक्षाएँ और अपना साइज़</span><span class="en">All exams and your own size</span></a> · <a href="../photo-name-date/"><span class="hi">फोटो पर नाम और तारीख़</span><span class="en">Name and date on photo</span></a> · <a href="../pdf-compressor/"><span class="hi">PDF का साइज़ कम करें</span><span class="en">Make a PDF smaller</span></a></p>
+  </div>
+</main>
+<footer class="wrap">
+  <p><b>यह सरकारी वेबसाइट नहीं है / This is not a government website.</b> <span class="hi">अपनी आधिकारिक अधिसूचना ज़रूर देखें। नियम हर भर्ती में बदल सकते हैं।</span><span class="en">Always check your official notification. Rules can change with each recruitment.</span></p>
+  <p><a href="../"><span class="hi">सभी टूल</span><span class="en">All tools</span></a> · <a href="../photo-signature-resize/"><span class="hi">फोटो और सिग्नेचर साइज़</span><span class="en">Photo and signature size</span></a> · <a href="../pdf-compressor/"><span class="hi">PDF साइज़ कम करें</span><span class="en">Make a PDF smaller</span></a> · <a href="../typing-test/"><span class="hi">टाइपिंग टेस्ट</span><span class="en">Typing test</span></a> · <a href="../krutidev-unicode-converter/"><span class="hi">कृतिदेव ↔ यूनिकोड</span><span class="en">Krutidev ↔ Unicode</span></a></p>
+</footer>
+<script src="../assets/presets.js"></script>
+<script src="../assets/uploadcheck.js"></script>
+<script src="../assets/caption.js"></script>
+<script src="../assets/resize.js"></script>
+</body>
+</html>

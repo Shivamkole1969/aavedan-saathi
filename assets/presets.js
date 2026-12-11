@@ -1,5 +1,5 @@
 // Upload presets. Every number comes from the official notice named in `sources` (all 19 notices re-read and every number re-checked 10 Dec 2026; first checked 12 Nov 2026; DSSSB added 30 Nov 2026;
-// UPSC links moved to upsc.gov.in/uploads/ and NDA/CDS 2027 notices added 2 Dec 2026; Kerala PSC and India Post GDS added 8 Dec 2026). tools/check_links.sh checks every source link.
+// UPSC links moved to upsc.gov.in/uploads/ and NDA/CDS 2027 notices added 2 Dec 2026; Kerala PSC and India Post GDS added 8 Dec 2026; JEE Main, NEET, CUET and CTET added 11 Dec 2026). tools/check_links.sh checks every source link.
 // Add a preset only after reading its official PDF; never from a blog.
 (function () {
   var IBPS_SBI = [
@@ -53,6 +53,22 @@
     { t: 'India Post, User Manual for the Online GDS Engagement Portal (APT 2.0), step 19, p. 19', url: 'https://www.indiapost.gov.in/gdsonlineengagement/pdf/user-manual.pdf' }
   ];
   var GDS_DATE = { hi: '10 दिसंबर 2026', en: '10 Dec 2026' };
+  // NTA (JEE Main, NEET, CUET) and CTET: the four information bulletins were read on 11 Dec 2026. The three NTA bulletins give KB
+  // limits only (no pixel size). CTET gives centimetres; 200 DPI is our own choice for turning them into pixels and is said so.
+  var CDN = 'https://cdnbbsr.s3waas.gov.in/';
+  var NTA_DATE = { hi: '11 दिसंबर 2026', en: '11 Dec 2026' };
+  var G_JEE = { hi: 'JEE (Main) 2027 · NTA सूचना बुलेटिन', en: 'JEE (Main) 2027 · NTA Information Bulletin' };
+  var G_NEET = { hi: 'NEET (UG) · 2026 की सूचना बुलेटिन', en: 'NEET (UG) · 2026 Information Bulletin' };
+  var G_CUET = { hi: 'CUET (UG) · 2026 की सूचना बुलेटिन', en: 'CUET (UG) · 2026 Information Bulletin' };
+  var G_CTET = { hi: 'CTET · सितंबर 2026 की सूचना बुलेटिन', en: 'CTET · September 2026 Information Bulletin' };
+  var JEE = [{ t: 'NTA, Information Bulletin: JEE (Main) 2027, "Upload Scanned Images", items 1-2, printed p. 8; Session 2 form dates on printed p. 5', url: CDN + 's3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf' }];
+  var NEET = [{ t: 'NTA, Information Bulletin NEET (UG)-2026, item d (i)-(iii) on printed p. 16 and the photograph notes on printed p. 17', url: CDN + 's37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602231394640855.pdf' }];
+  var CUET = [{ t: 'NTA, CUET (UG) 2026 Information Bulletin, "Upload Scanned Images", items 1-2, printed p. 9', url: CDN + 's3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/01/202601031633478370.pdf' }];
+  var CTET = [{ t: 'CBSE, CTET September 2026 Information Bulletin, "STEP 3: Upload Scanned Images", printed p. 21 (also item (c) near the front)', url: CDN + 's3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf' }];
+  var NEET_FINGERS = {
+    hi: 'NEET में दोनों हाथों की उँगलियों और अँगूठों के निशान भी अपलोड होते हैं। 2026 की बुलेटिन इसकी दो अलग सीमाएँ देती है: पृष्ठ 16 पर 10 से 200 KB और पृष्ठ 17 पर 50 से 300 KB। इसलिए यहाँ उसका तैयार विकल्प नहीं है; फॉर्म जो सीमा दिखाए, उसे "अपना साइज़ और KB डालें" में भरें।',
+    en: 'NEET also asks for the finger and thumb impressions of both hands. The 2026 bulletin gives two different limits for that file: 10 to 200 KB on page 16 and 50 to 300 KB on page 17. So there is no ready option for it here; put the limit your form shows into "Enter your own size and KB".'
+  };
   var G_OWN = { hi: 'अपना साइज़', en: 'Your own size' };
   var SSC_PHOTO = {
     hi: 'SSC में फोटो अपलोड नहीं होती: फॉर्म भरते समय वेबकैम या mySSC ऐप से लाइव फोटो ली जाती है (CGL 2026, पैरा 9.4-9.5)। अच्छी रोशनी, सादा बैकग्राउंड; पैरा 9.5(v): टोपी, मास्क या चश्मा नहीं।',
@@ -100,6 +116,32 @@
     { id: 'kpsc-photo', group: G_KPSC, caption: true, label: { hi: 'फोटो (नीचे नाम और तारीख़): 150×200 px, 30 KB तक', en: 'Photo (name and date at the bottom): 150×200 px, up to 30 KB' },
       w: 150, h: 200, minKB: 0, maxKB: 30, clean: false, sources: KPSC, checked: KPSC_DATE,
       notes: { hi: 'नोटिफ़िकेशन के शब्द: फोटो 200 पिक्सेल ऊँची, 150 पिक्सेल चौड़ी, 30 KB से ज़्यादा नहीं, JPG; उम्मीदवार का नाम और फोटो खींचने की तारीख़ नीचे छपी हो। नई प्रोफ़ाइल के लिए फोटो 6 महीने के अंदर की हो; बिना टोपी या चश्मे के (धार्मिक कारण छोड़कर), चेहरा और कंधे साफ़, बैकग्राउंड सफ़ेद या हल्का। नीचे "नाम और तारीख़" वाला विकल्प चालू है: नाम और तारीख़ भरें, वे फ़ाइल के निचले हिस्से में सफ़ेद पट्टी पर छपेंगे।', en: 'In the notification\'s words: the photo is 200 pixels high and 150 pixels wide, not over 30 KB, in JPG, with the candidate\'s name and the date the photo was taken printed at the bottom. For a new profile the photo must be taken within the last 6 months; no cap or goggles (except for religious custom), face and shoulders clear, white or light background. The "name and date" option below is switched on: type the name and the date, and they are printed on a white band in the bottom part of the file.' } },
+    { id: 'jee-photo', group: G_JEE, label: { hi: 'फोटो: JPG, 10-200 KB', en: 'Photo: JPG, 10-200 KB' },
+      minKB: 10, maxKB: 200, clean: false, sources: JEE, checked: NTA_DATE,
+      notes: { hi: 'बुलेटिन के शब्द: हाल की पासपोर्ट साइज़ रंगीन फोटो, 80% चेहरा (कान दिखें, मास्क नहीं), सफ़ेद बैकग्राउंड; JPG/JPEG, साफ़ दिखे, 10 से 200 KB। बुलेटिन पिक्सेल साइज़ नहीं देती। फॉर्म भरते समय कैमरे से लाइव फोटो भी ली जाती है। Session 2 (अप्रैल 2027) के फॉर्म 5 जनवरी से 3 फ़रवरी 2027 तक भरे जाएँगे।', en: 'In the bulletin\'s words: a recent passport-size colour photo with 80% face (ears visible, no mask) against a white background; JPG/JPEG, clearly legible, 10 to 200 KB. The bulletin gives no pixel size. A live photo is also taken with the camera while you fill the form. Forms for Session 2 (April 2027) run from 5 January to 3 February 2027.' } },
+    { id: 'jee-sign', group: G_JEE, label: { hi: 'हस्ताक्षर: JPG, 10-100 KB', en: 'Signature: JPG, 10-100 KB' },
+      minKB: 10, maxKB: 100, clean: true, sources: JEE, checked: NTA_DATE,
+      notes: { hi: 'बुलेटिन: हस्ताक्षर की फ़ाइल JPG/JPEG में, साफ़ पढ़ी जाए, 10 से 100 KB। बुलेटिन पिक्सेल साइज़ नहीं देती।', en: 'Bulletin: the signature file in JPG/JPEG, clearly legible, 10 to 100 KB. The bulletin gives no pixel size.' } },
+    { id: 'neet-photo', group: G_NEET, label: { hi: 'फोटो (पासपोर्ट साइज़): JPG, 10-200 KB', en: 'Photo (passport size): JPG, 10-200 KB' },
+      minKB: 10, maxKB: 200, clean: false, sources: NEET, checked: NTA_DATE,
+      notes: { hi: '2026 की बुलेटिन के शब्द: हाल की पासपोर्ट साइज़ फोटो, रंगीन या ब्लैक एंड व्हाइट, 80% चेहरा (कान दिखें, मास्क नहीं), सफ़ेद बैकग्राउंड; JPG/JPEG, 10 से 200 KB। चश्मा तभी जब रोज़ पहनते हों; पोलरॉइड और कंप्यूटर से बनी फोटो मान्य नहीं। बुलेटिन पिक्सेल साइज़ नहीं देती। यह NEET (UG) 2026 का नियम है; 2027 की बुलेटिन आने पर उससे मिला लें।', en: 'In the 2026 bulletin\'s words: a recent passport-size photo, colour or black and white, with 80% face (ears visible, no mask) against a white background; JPG/JPEG, 10 to 200 KB. Spectacles only if you wear them regularly; Polaroid and computer-generated photos are not accepted. The bulletin gives no pixel size. This is the NEET (UG) 2026 rule; match it against the 2027 bulletin when it comes out.' },
+      extra: NEET_FINGERS },
+    { id: 'neet-sign', group: G_NEET, label: { hi: 'हस्ताक्षर: JPG, 10-100 KB', en: 'Signature: JPG, 10-100 KB' },
+      minKB: 10, maxKB: 100, clean: true, sources: NEET, checked: NTA_DATE,
+      notes: { hi: '2026 की बुलेटिन: हस्ताक्षर की फ़ाइल JPG/JPEG में, 10 से 100 KB। बुलेटिन पिक्सेल साइज़ नहीं देती। 2027 की बुलेटिन आने पर उससे मिला लें।', en: '2026 bulletin: the signature file in JPG/JPEG, 10 to 100 KB. The bulletin gives no pixel size. Match it against the 2027 bulletin when it comes out.' },
+      extra: NEET_FINGERS },
+    { id: 'cuet-photo', group: G_CUET, label: { hi: 'फोटो: JPG, 10-200 KB', en: 'Photo: JPG, 10-200 KB' },
+      minKB: 10, maxKB: 200, clean: false, sources: CUET, checked: NTA_DATE,
+      notes: { hi: '2026 की बुलेटिन के शब्द: हाल की पासपोर्ट साइज़ रंगीन फोटो, 80% चेहरा (कान दिखें, मास्क नहीं), सफ़ेद बैकग्राउंड; JPG/JPEG, साफ़ दिखे, 10 से 200 KB। फॉर्म भरते समय लाइव फोटो भी ली जाती है। बुलेटिन पिक्सेल साइज़ नहीं देती। यह CUET (UG) 2026 का नियम है; 2027 की बुलेटिन आने पर उससे मिला लें।', en: 'In the 2026 bulletin\'s words: a recent passport-size colour photo with 80% face (ears visible, no mask) against a white background; JPG/JPEG, clearly legible, 10 to 200 KB. A live photo is also taken while you fill the form. The bulletin gives no pixel size. This is the CUET (UG) 2026 rule; match it against the 2027 bulletin when it comes out.' } },
+    { id: 'cuet-sign', group: G_CUET, label: { hi: 'हस्ताक्षर: JPG, 10-50 KB', en: 'Signature: JPG, 10-50 KB' },
+      minKB: 10, maxKB: 50, clean: true, sources: CUET, checked: NTA_DATE,
+      notes: { hi: '2026 की बुलेटिन: हस्ताक्षर की फ़ाइल JPG/JPEG में, साफ़ पढ़ी जाए, 10 से 50 KB। ध्यान दें: JEE (Main) और NEET में ऊपरी सीमा 100 KB है, CUET में 50 KB। बुलेटिन पिक्सेल साइज़ नहीं देती।', en: '2026 bulletin: the signature file in JPG/JPEG, clearly legible, 10 to 50 KB. Note: JEE (Main) and NEET allow up to 100 KB, CUET only 50 KB. The bulletin gives no pixel size.' } },
+    { id: 'ctet-photo', group: G_CTET, approx: true, label: { hi: 'फोटो: 3.5×4.5 cm, 10-100 KB', en: 'Photo: 3.5×4.5 cm, 10-100 KB' },
+      w: 276, h: 354, dpi: 200, minKB: 10, maxKB: 100, clean: false, sources: CTET, checked: NTA_DATE,
+      notes: { hi: 'बुलेटिन के शब्द: स्कैन की हुई फोटो JPG/JPEG में, 10 से 100 KB, साइज़ 3.5 cm (चौड़ाई) × 4.5 cm (ऊँचाई)। बुलेटिन पिक्सेल या DPI नहीं देती; यहाँ 3.5×4.5 cm को 200 DPI पर 276×354 px बनाया गया है और फ़ाइल में 200 DPI लिखा जाता है (200 DPI हमारा चुनाव है)। यह CTET सितंबर 2026 का नियम है; अगले संस्करण की बुलेटिन आने पर उससे मिला लें।', en: 'In the bulletin\'s words: the scanned photo in JPG/JPEG, 10 to 100 KB, dimension 3.5 cm (width) × 4.5 cm (height). The bulletin gives no pixels or DPI; here 3.5×4.5 cm is made as 276×354 px at 200 DPI, and 200 DPI is written in the file (200 DPI is our choice). This is the CTET September 2026 rule; match it against the next edition\'s bulletin when it comes out.' } },
+    { id: 'ctet-sign', group: G_CTET, approx: true, label: { hi: 'हस्ताक्षर: 3.5×1.5 cm, 3-30 KB', en: 'Signature: 3.5×1.5 cm, 3-30 KB' },
+      w: 276, h: 118, dpi: 200, minKB: 3, maxKB: 30, clean: true, sources: CTET, checked: NTA_DATE,
+      notes: { hi: 'बुलेटिन के शब्द: स्कैन किया हस्ताक्षर JPG/JPEG में, 3 से 30 KB, साइज़ 3.5 cm (लंबाई) × 1.5 cm (ऊँचाई)। यहाँ इसे 200 DPI पर 276×118 px बनाया गया है (200 DPI हमारा चुनाव है; बुलेटिन पिक्सेल या DPI नहीं देती)।', en: 'In the bulletin\'s words: the scanned signature in JPG/JPEG, 3 to 30 KB, dimension 3.5 cm (length) × 1.5 cm (height). Here it is made as 276×118 px at 200 DPI (200 DPI is our choice; the bulletin gives no pixels or DPI).' } },
     { id: 'custom', group: G_OWN, label: { hi: 'अपना साइज़ और KB डालें', en: 'Enter your own size and KB' }, custom: true, clean: false, sources: [] }
   ];
   window.AS_DECL = 'I, ________ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.';
