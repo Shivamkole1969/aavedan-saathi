@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://shivamkole1969.github.io/aavedan-saathi/sitemap.xml
+Sitemap: https://shivamkole1969.github.io/aavedan-saathi/sitemap.txt
